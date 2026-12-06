@@ -3,9 +3,7 @@ import { defineConfig, envField, fontProviders } from 'astro/config';
 import { parseSiteUrl } from './src/lib/site-url.ts';
 
 // URL pública do deploy, definida nas variáveis de build do Workers Builds.
-const site = parseSiteUrl(process.env.SITE_URL || 'https://blog-fluencypass-poc.example.workers.dev', (message) =>
-  console.warn(`[site-url] ${message}`),
-);
+const site = parseSiteUrl(process.env.SITE_URL || 'https://blog-fluencypass-poc.example.workers.dev');
 
 // Build com fixtures usa cache próprio para o data store nunca misturar conteúdo de teste e real.
 const usingFixtures = process.env.BLOG_FIXTURES === '1';
