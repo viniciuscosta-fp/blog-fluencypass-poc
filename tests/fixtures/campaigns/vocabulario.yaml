@@ -1,0 +1,9 @@
+type: article-cta
+title: Campanha de teste de vocabulário
+text: Só aparece em artigos da categoria Vocabulário.
+ctaLabel: Ver campanha de vocabulário
+ctaUrl: https://www.fluencypass.com/
+startDate: 2026-01-01
+endDate: 2099-12-31
+categories: [vocabulario]
+priority: 5
