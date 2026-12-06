@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build:fixtures": "ASTRO_TELEMETRY_DISABLED=1 BLOG_FIXTURES=1 astro build --outDir dist-fixtures",
     "preview": "wrangler dev",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "test": "vitest run",

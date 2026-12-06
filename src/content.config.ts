@@ -19,8 +19,11 @@ function slugFromFile({ entry }: { entry: string }): string {
 
 const httpsUrl = z.url({ protocol: /^https$/, error: 'Use uma URL completa começando com https://' });
 
+// Artigos fictícios de teste entram só quando o build roda com BLOG_FIXTURES=1 (E2E e screenshots).
+const BLOG_BASE = process.env.BLOG_FIXTURES === '1' ? './tests/fixtures/blog' : './src/content/blog';
+
 const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: '**/*.md', generateId: slugFromFile }),
+  loader: glob({ base: BLOG_BASE, pattern: '**/*.md', generateId: slugFromFile }),
   schema: ({ image }) =>
     z
       .object({
