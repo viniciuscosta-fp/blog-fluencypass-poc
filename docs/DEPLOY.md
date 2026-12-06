@@ -29,6 +29,8 @@ Durante o POC, produção e previews saem com `noindex` e `robots.txt` com `Disa
 
    A `SITE_URL` não pode terminar com ponto nem ter caminho depois do domínio. Um valor fora desse formato faz o build falhar com mensagem explicando o problema.
 
+   **Atenção:** além das variáveis de produção e da base de previews, cada branch que já teve build guarda uma cópia própria das variáveis. Ao mudar um valor, confira também as branches com PR aberto, senão elas continuam usando o valor antigo.
+
    Nenhuma dessas variáveis é segredo. O build não precisa de token além do que a própria Cloudflare gera para o deploy.
 
 O Node vem do `.nvmrc` (22.23.4). O `npx wrangler preview` exige o bloco `"previews": {}` no `wrangler.jsonc`, que já está lá; não remova.
