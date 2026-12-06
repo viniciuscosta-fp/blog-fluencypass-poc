@@ -7,6 +7,8 @@
   // Produção em <name>.<subdominio>.workers.dev e uma URL de preview por branch.
   "workers_dev": true,
   "preview_urls": true,
+  // Exigido pelo `wrangler preview` (builds de PR). Vazio: assets e compatibilidade herdam do topo.
+  "previews": {},
   // Sem código para observar; também evita guardar log de requisição.
   "observability": {
     "enabled": false
