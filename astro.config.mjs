@@ -1,8 +1,9 @@
 // @ts-check
 import { defineConfig, envField, fontProviders } from 'astro/config';
+import { parseSiteUrl } from './src/lib/site-url.ts';
 
-// URL pública do deploy. Definida no Workers Builds a partir da Fase 2.
-const site = process.env.SITE_URL ?? 'https://blog-fluencypass-poc.example.workers.dev';
+// URL pública do deploy, definida nas variáveis de build do Workers Builds.
+const site = parseSiteUrl(process.env.SITE_URL || 'https://blog-fluencypass-poc.example.workers.dev');
 
 export default defineConfig({
   site,
