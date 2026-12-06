@@ -7,7 +7,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | Fase | Status | PR |
 |---|---|---|
 | 0. Preparação | pendente | |
-| 1. Fundação | pendente | |
+| 1. Fundação | concluída, PR aberto | |
 | 2. Deploy e acesso | pendente | |
 | 3. Layout provisório | pendente | |
 | 4. Publicação e campanhas | pendente | |
@@ -27,6 +27,44 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - Sem SpecKit no POC
 
 ## Registro
+
+### Fase 1: Fundação (2026-12-06)
+
+**Feito:**
+- Projeto Astro 7 instalado manualmente na pasta que já existia, sem o wizard `create astro`, para não trazer arquivos de template. TypeScript em `astro/tsconfigs/strict`.
+- `astro.config.mjs`:
+  - `site` vindo de `SITE_URL`, `output: 'static'`, `trailingSlash: 'always'`, `build.format: 'directory'`
+  - `prerenderConflictBehavior: 'error'`
+  - `SITE_ENV` validado por `astro:env`
+  - fontes da marca
+- Content collections `blog`, `authors`, `categories` e `campaigns` conforme a seção 9 do PROJETO.md, com mensagens de erro em pt-BR. Autor padrão `equipe-fluencypass`.
+- Tokens da Pulse copiados sem alteração. `tokens.css` com escala tipográfica, espaçamento e cores semânticas que apontam para a Pulse. `global.css` com foco visível, skip link e `prefers-reduced-motion`.
+- `BaseLayout` com `SeoHead`, `JsonLd` e `PocBanner`. Home e 404 provisórias.
+- `src/lib/seo.ts` (canonical, title, robots por ambiente, JSON-LD de Organization, WebSite, BreadcrumbList e BlogPosting, serialização segura) com testes.
+- `scripts/check-content.mjs` com a regra (a): bloqueia HTML ativo, `javascript:`/`vbscript:`/`data:text/html`, entidades numéricas e arquivos que não sejam `.md`/`.yaml`. Pega tag quebrada em várias linhas.
+- E2E de fumaça (Playwright, 1440px e 390px) contra o `wrangler dev`: SEO da home, faixa de POC, skip link, fontes sem domínio externo, 404 com status 404 e `noindex`.
+- `wrangler.jsonc` mínimo (só `assets`, sem `main`), adiantado da Fase 2 porque o `preview` depende dele.
+
+**Decisões:**
+- **Astro 7 no lugar do 6.** A linha 6 parou na 6.4.8 (17/06/2026) e não recebe correção. O 7 está estável desde 22/06/2026. Para a Fase 1 as APIs são as mesmas. CLAUDE.md e PROJETO.md atualizados.
+- **Fontes por `fontProviders.fontsource()`.** Zalando Sans e Instrument Sans variáveis, subset `latin`. O build baixa os arquivos e o site os serve de `/_astro/fonts/`, sem chamada a terceiros quando o leitor abre a página. Nenhum pacote npm de fonte. O preço é que o build depende de rede até o Fontsource.
+- **Versões exatas respeitando o cooldown de 7 dias:**
+  - astro 7.4.13, @astrojs/check 0.9.12, typescript 6.0.3, vitest 5.1.2, @playwright/test 1.65.1
+  - Exceção: wrangler 4.171.0. A 4.169.0 trazia `ws` com vulnerabilidade alta (GHSA-37g9-w4hg-h9qr, DoS) via miniflare. Correção de segurança entra na hora, como manda a seção 5 do PROJETO.md.
+  - TypeScript fica no 6, porque o `@astrojs/check` não aceita o 7.
+- **`sharp` não foi declarado.** Ele vem como dependência opcional do `astro`.
+- **Hardening do npm:** `.npmrc` com `save-exact=true` e `ignore-scripts=true`, que bloqueia `postinstall` das dependências. Build, preview e testes funcionam sem esses scripts.
+- **Telemetria desligada:** `ASTRO_TELEMETRY_DISABLED=1` nos scripts do Astro e `send_metrics: false` no wrangler. O build não faz chamada de telemetria.
+- **Referências quebradas derrubam o build.** O Astro 7 só registra no log uma referência a autor ou categoria inexistente e termina o build com sucesso. Criei `src/lib/content-references.ts` (função pura, testada) e `src/lib/content-integrity.ts`. A home chama a verificação, então o build falha com a lista do que está quebrado.
+- **Nome de arquivo de conteúdo fora do padrão** (maiúscula, acento, `_`) faz o build falhar com instrução, em vez de o Astro normalizar o slug sem avisar.
+- **Acréscimos ao schema da seção 9:** `defaultImageAlt` em `categories` e `imageAlt` em `campaigns` (obrigatório se houver imagem), porque toda imagem precisa de `alt`. `campaigns` também valida `endDate >= startDate`.
+
+**Pendências:**
+- Categorias (slugs e imagens padrão em `src/assets/blog/_defaults/`) antes da Fase 5. O `/novo-artigo` não cria categoria.
+- Logo, favicon e `og:image` padrão: o repositório não tem esses arquivos. `organizationJsonLd` já aceita a URL do logo.
+- URL real do workers.dev em `SITE_URL` (Fase 2).
+- Regra (b) do `guard:content`, de pastas por branch (Fase 7).
+- As tags `<style>` inline geradas pelo `<Font>` e pelos estilos escopados pequenos precisam entrar nos hashes da CSP (Fase 6).
 
 <!--
 ### Fase N: nome (AAAA-MM-DD)

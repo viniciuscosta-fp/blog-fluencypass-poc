@@ -63,14 +63,14 @@ O POC é uma iniciativa individual de marketing, feita fora da infraestrutura da
 
 | Decisão | Motivo |
 |---|---|
-| Astro 6 estático, sem adapter | Remove a superfície de ataque de servidor. Astro é mantido pelo time que hoje está na Cloudflare |
+| Astro 7 estático, sem adapter | Remove a superfície de ataque de servidor. Astro é mantido pelo time que hoje está na Cloudflare |
 | Astro, não Next.js | Para site de conteúdo, o Astro entrega de fábrica: schema de conteúdo validado no build, otimização de imagem em modo estático (o export do Next não otimiza sem loader externo) e zero JS por padrão. O conteúdo é Markdown puro, então migrar depois custa pouco. O Astro também renderiza componentes React em HTML estático, então adotar os componentes da Pulse no futuro não exige trocar de framework |
 | Cloudflare Workers com Static Assets | Recomendação atual da Cloudflare para projetos novos; aceita `_redirects` e `_headers`. Plano B: Cloudflare Pages |
 | Markdown e YAML, sem MDX | MDX permite importar componentes e código no conteúdo |
 | Imagens em `src/assets/` | Só o que está em `src/` passa pela otimização do `astro:assets` |
 | Tokens da Pulse copiados, sem o pacote | O pacote é React + Tailwind e traria dependências sem uso. O arquivo de tokens é CSS puro, MIT |
 | Sem framework de UI e sem Tailwind | Menos dependências, menos JS, menos supply chain |
-| CSP pela API nativa do Astro 6 | Defesa em profundidade sem dependência extra |
+| CSP pela API nativa do Astro 7 | Defesa em profundidade sem dependência extra |
 | Fontes self-hosted | Performance e LGPD (nenhuma chamada a terceiros ao abrir a página) |
 | Atomic Design | Padrão de frontend da empresa |
 | Vitest + Playwright | Padrão de testes da empresa |
@@ -153,7 +153,7 @@ Estimativa total: cerca de 9 a 10 horas.
 
 ### Fase 1: Fundação (~1h)
 
-Entregas: projeto Astro 6 com TypeScript strict; `astro.config.mjs` com `site`, `trailingSlash` e `build.format`; content collections da seção 9; `pulse-tokens.css` copiado de `docs/marca/`; fontes da marca; `BaseLayout` com `SeoHead` e `PocBanner`; `src/lib/seo.ts` com testes; scripts npm do `CLAUDE.md`; `.gitignore` com `entrada/`, `.env*` e `.dev.vars`; README explicando que é um POC interno.
+Entregas: projeto Astro 7 com TypeScript strict; `astro.config.mjs` com `site`, `trailingSlash` e `build.format`; content collections da seção 9; `pulse-tokens.css` copiado de `docs/marca/`; fontes da marca; `BaseLayout` com `SeoHead` e `PocBanner`; `src/lib/seo.ts` com testes; scripts npm do `CLAUDE.md`; `.gitignore` com `entrada/`, `.env*` e `.dev.vars`; README explicando que é um POC interno.
 
 Aceite:
 - [ ] `npm run check`, `npm run test` e `npm run build` passam
