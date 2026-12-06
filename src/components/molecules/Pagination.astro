@@ -1,0 +1,118 @@
+---
+import { pageUrl } from '../../lib/pagination';
+
+interface Props {
+  current: number;
+  total: number;
+  basePath: string;
+}
+
+const { current, total, basePath } = Astro.props;
+const pages = Array.from({ length: total }, (_, index) => index + 1);
+---
+
+{
+  total > 1 && (
+    <nav class="pagination" aria-label="Paginação">
+      {current > 1 ? (
+        <a class="step" href={pageUrl(basePath, current - 1)} rel="prev">
+          Página anterior
+        </a>
+      ) : (
+        <span class="step" aria-hidden="true" />
+      )}
+      <ol>
+        {pages.map((page) => (
+          <li>
+            {page === current ? (
+              <span aria-current="page">
+                <span class="visually-hidden">Página </span>
+                {page}
+              </span>
+            ) : (
+              <a href={pageUrl(basePath, page)}>
+                <span class="visually-hidden">Página </span>
+                {page}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+      {current < total ? (
+        <a class="step" href={pageUrl(basePath, current + 1)} rel="next">
+          Próxima página
+        </a>
+      ) : (
+        <span class="step" aria-hidden="true" />
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+  }
+
+  ol {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol a,
+  [aria-current='page'] {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+
+  ol a:hover {
+    background: var(--color-brand-50);
+  }
+
+  [aria-current='page'] {
+    background: var(--color-gray-900);
+    color: var(--color-base-white);
+    font-weight: var(--weight-semibold);
+  }
+
+  /* No celular, anterior e próxima ficam numa linha própria; os espaços vazios somem. */
+  .step {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  span.step {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .pagination {
+      justify-content: space-between;
+    }
+
+    .step {
+      flex-basis: 8rem;
+      text-align: left;
+    }
+
+    span.step {
+      display: block;
+    }
+
+    .step:last-child {
+      text-align: right;
+    }
+  }
+</style>
