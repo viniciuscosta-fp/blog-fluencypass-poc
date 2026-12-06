@@ -8,7 +8,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 |---|---|---|
 | 0. Preparação | pendente | |
 | 1. Fundação | concluída, PR aberto | #1 |
-| 2. Deploy e acesso | pendente | |
+| 2. Deploy e acesso | código pronto, aguardando conexão do Workers Builds | |
 | 3. Layout provisório | pendente | |
 | 4. Publicação e campanhas | pendente | |
 | 5. Conteúdo | pendente | |
@@ -27,6 +27,27 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - Sem SpecKit no POC
 
 ## Registro
+
+### Fase 2: Deploy e acesso (2026-12-06)
+
+**Feito:**
+- `wrangler.jsonc` com `workers_dev` e `preview_urls` explícitos e `observability` desligada. Continua sem `main`.
+- `.nvmrc` fixado em 22.23.4, versão que já vem na imagem do Workers Builds.
+- `robots.txt` por ambiente: `src/pages/robots.txt.ts` usa `robotsTxt()` de `src/lib/seo.ts` (com testes). Fora de `production` fica `Disallow: /`. Coberto também por E2E.
+- 4 categorias provisórias (`vocabulario`, `expressoes`, `gramatica`, `carreira`), com imagem padrão 1200x630 gerada com o `sharp` (fundo da cor da marca e nome da categoria).
+- `docs/DEPLOY.md` com a configuração do Workers Builds, a rotina de publicação e o rollback.
+
+**Decisões:**
+- **Sem Cloudflare Access no POC.** O link precisa abrir para a liderança sem login. A proteção é `noindex`, `robots.txt` e a faixa de POC. Avaliar o Access nos previews em produção (seção 14 do PROJETO.md).
+- **Build `npm ci && npm run build` com `SKIP_DEPENDENCY_INSTALL=1`.** A doc da Cloudflare não garante que a instalação automática rode `npm ci`; assim o lockfile sempre manda.
+- **Mesmas variáveis para produção e previews** (`SITE_ENV=preview`, `SITE_URL` de produção). O canonical dos previews aponta para produção, o que não importa porque tudo está com `noindex`. Os previews ainda recebem `X-Robots-Tag: noindex` da própria Cloudflare.
+- **Observability desligada.** Sem código para observar, e assim não guardamos log de requisição (LGPD).
+- **Categorias e imagens são provisórias.** Os slugs do blog antigo ainda precisam de confirmação no Search Console (seção 8 do PROJETO.md).
+
+**Pendências:**
+- Conectar o Workers Builds (passos em `docs/DEPLOY.md`) e preencher `SITE_URL` com o subdomínio real.
+- Conferir em produção: `noindex`, `robots.txt`, 404 e faixa de POC. No preview do PR da fase: comentário com a URL e `X-Robots-Tag`.
+- Logo, favicon e `og:image` padrão continuam em aberto, por decisão do responsável.
 
 ### Fase 1: Fundação (2026-12-06)
 
@@ -60,7 +81,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - **Acréscimos ao schema da seção 9:** `defaultImageAlt` em `categories` e `imageAlt` em `campaigns` (obrigatório se houver imagem), porque toda imagem precisa de `alt`. `campaigns` também valida `endDate >= startDate`.
 
 **Pendências:**
-- Categorias (slugs e imagens padrão em `src/assets/blog/_defaults/`) antes da Fase 5. O `/novo-artigo` não cria categoria.
+- Categorias (slugs e imagens padrão em `src/assets/blog/_defaults/`) antes da Fase 5. O `/novo-artigo` não cria categoria. (Resolvido na Fase 2 com categorias provisórias.)
 - Logo, favicon e `og:image` padrão: o repositório não tem esses arquivos. `organizationJsonLd` já aceita a URL do logo.
 - URL real do workers.dev em `SITE_URL` (Fase 2).
 - Regra (b) do `guard:content`, de pastas por branch (Fase 7).
