@@ -1,0 +1,11 @@
+{
+  // Site 100% estático: só Static Assets, sem "main" (nenhum código roda no servidor).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blog-fluencypass-poc",
+  "compatibility_date": "2026-11-27",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
