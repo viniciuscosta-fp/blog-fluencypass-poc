@@ -8,7 +8,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 |---|---|---|
 | 0. Preparação | pendente | |
 | 1. Fundação | concluída, PR aberto | #1 |
-| 2. Deploy e acesso | código pronto, aguardando conexão do Workers Builds | |
+| 2. Deploy e acesso | concluída, PR aberto | #2 |
 | 3. Layout provisório | pendente | |
 | 4. Publicação e campanhas | pendente | |
 | 5. Conteúdo | pendente | |
@@ -42,12 +42,14 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - **Build `npm ci && npm run build` com `SKIP_DEPENDENCY_INSTALL=1`.** A doc da Cloudflare não garante que a instalação automática rode `npm ci`; assim o lockfile sempre manda.
 - **Mesmas variáveis para produção e previews** (`SITE_ENV=preview`, `SITE_URL` de produção). O canonical dos previews aponta para produção, o que não importa porque tudo está com `noindex`. Os previews ainda recebem `X-Robots-Tag: noindex` da própria Cloudflare.
 - **`SITE_URL` validada no build** (`src/lib/site-url.ts`, com testes). No primeiro deploy a variável foi salva com um ponto no final, e o canonical saiu `...workers.dev./`. Agora o build falha com a explicação em vez de publicar canonical errado.
+- **Bloco `"previews": {}` no `wrangler.jsonc`.** O `wrangler preview` (beta aberto) recusa a config sem ele. O primeiro build de preview falhou por isso.
 - **Observability desligada.** Sem código para observar, e assim não guardamos log de requisição (LGPD).
 - **Categorias e imagens são provisórias.** Os slugs do blog antigo ainda precisam de confirmação no Search Console (seção 8 do PROJETO.md).
 
+**Verificado no preview** (`fase-2-deploy-blog-fluencypass-poc...workers.dev`): status 200, `X-Robots-Tag: noindex` da Cloudflare, meta robots `noindex, nofollow`, canonical correto, faixa de POC, `robots.txt` só com o nosso conteúdo (`Disallow: /`) e 404 real. A Cloudflare comenta a URL no PR e cria o check "Workers Builds".
+
 **Pendências:**
-- Conectar o Workers Builds (passos em `docs/DEPLOY.md`) e preencher `SITE_URL` com o subdomínio real.
-- Conferir em produção: `noindex`, `robots.txt`, 404 e faixa de POC. No preview do PR da fase: comentário com a URL e `X-Robots-Tag`.
+- Conferir em produção, depois do merge deste PR: `robots.txt` com `Disallow: /` e canonical sem ponto. O preview já passou nos dois, e a produção já tem `noindex`, faixa de POC e 404.
 - Logo, favicon e `og:image` padrão continuam em aberto, por decisão do responsável.
 
 ### Fase 1: Fundação (2026-12-06)

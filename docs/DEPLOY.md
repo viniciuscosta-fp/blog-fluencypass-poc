@@ -5,7 +5,7 @@ O site é publicado pelo **Workers Builds** da Cloudflare, conectado a este repo
 | Branch | Para onde vai |
 |---|---|
 | `main` | Produção: `https://blog-fluencypass-poc.<subdominio>.workers.dev/` |
-| qualquer outra (PR) | Preview: `https://<preview>-blog-fluencypass-poc.<subdominio>.workers.dev/` |
+| qualquer outra (PR) | Preview estável por branch: `https://<branch>-blog-fluencypass-poc.<subdominio>.workers.dev/` (ex.: `fase-2-deploy-...`). Cada build também ganha uma URL fixa `https://<id>-blog-fluencypass-poc...` |
 
 Durante o POC, produção e previews saem com `noindex` e `robots.txt` com `Disallow: /`.
 
@@ -31,7 +31,7 @@ Durante o POC, produção e previews saem com `noindex` e `robots.txt` com `Disa
 
    Nenhuma dessas variáveis é segredo. O build não precisa de token além do que a própria Cloudflare gera para o deploy.
 
-O Node vem do `.nvmrc` (22.23.4).
+O Node vem do `.nvmrc` (22.23.4). O `npx wrangler preview` exige o bloco `"previews": {}` no `wrangler.jsonc`, que já está lá; não remova.
 
 ## Rotina
 
