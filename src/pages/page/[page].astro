@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ListingLayout from '../../layouts/ListingLayout.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import { getCategoryMap, getPublishedPosts, toCardItem, type Post } from '../../lib/queries';
+import { pageUrl, paginate, type Page } from '../../lib/pagination';
+
+// A página 1 é a home (/); aqui só a partir da 2.
+export const getStaticPaths = (async () => {
+  const pages = paginate(await getPublishedPosts());
+  return pages.slice(1).map((page) => ({ params: { page: String(page.current) }, props: { page } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+}
+
+const { page } = Astro.props;
+const categories = await getCategoryMap();
+const site = Astro.site!;
+const title = `Artigos, página ${page.current}`;
+---
+
+<ListingLayout
+  title={title}
+  description={`Página ${page.current} de ${page.total} dos artigos do ${SITE.name}, do mais recente para o mais antigo.`}
+  jsonLd={[
+    breadcrumbJsonLd(site, [
+      { name: 'Início', path: '/' },
+      { name: title, path: pageUrl('/', page.current) },
+    ]),
+  ]}
+  heading={title}
+  breadcrumb={[{ name: 'Início', href: '/' }, { name: title }]}
+  items={page.items.map((post) => toCardItem(post, categories))}
+  current={page.current}
+  total={page.total}
+  basePath="/"
+  emptyMessage="Ainda não há artigos publicados."
+/>

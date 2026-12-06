@@ -1,0 +1,46 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ListingLayout from '../../../layouts/ListingLayout.astro';
+import { breadcrumbJsonLd } from '../../../lib/seo';
+import { categoryPath } from '../../../lib/posts';
+import { getCategories, getCategoryMap, getPublishedPosts, toCardItem, type Category, type Post } from '../../../lib/queries';
+import { paginate, type Page } from '../../../lib/pagination';
+
+export const getStaticPaths = (async () => {
+  const [categories, posts] = await Promise.all([getCategories(), getPublishedPosts()]);
+  return categories.map((category) => {
+    const [page] = paginate(posts.filter((post) => post.data.category.id === category.id));
+    return { params: { category: category.id }, props: { category, page: page! } };
+  });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  category: Category;
+  page: Page<Post>;
+}
+
+const { category, page } = Astro.props;
+const categories = await getCategoryMap();
+const site = Astro.site!;
+const base = categoryPath(category.id);
+---
+
+<ListingLayout
+  title={category.data.name}
+  description={category.data.description}
+  noindex={page.items.length === 0}
+  jsonLd={[
+    breadcrumbJsonLd(site, [
+      { name: 'Início', path: '/' },
+      { name: category.data.name, path: base },
+    ]),
+  ]}
+  heading={category.data.name}
+  intro={category.data.description}
+  breadcrumb={[{ name: 'Início', href: '/' }, { name: category.data.name }]}
+  items={page.items.map((post) => toCardItem(post, categories))}
+  current={1}
+  total={page.total}
+  basePath={base}
+  emptyMessage="Ainda não há artigos nesta categoria."
+/>
