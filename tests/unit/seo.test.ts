@@ -9,6 +9,7 @@ import {
   organizationJsonLd,
   pageTitle,
   robotsContent,
+  robotsTxt,
   serializeJsonLd,
   webSiteJsonLd,
 } from '../../src/lib/seo';
@@ -98,6 +99,26 @@ describe('indexação por ambiente', () => {
 
   it('respeita noindex da página mesmo em production', () => {
     expect(robotsContent('production', true)).toBe('noindex, nofollow');
+  });
+});
+
+describe('robotsTxt', () => {
+  it.each(['preview', 'development', '', undefined])('bloqueia tudo com SITE_ENV=%s', (env) => {
+    expect(robotsTxt(env)).toBe('User-agent: *\nDisallow: /\n');
+  });
+
+  it('não expõe o sitemap fora de production', () => {
+    expect(robotsTxt('preview', 'https://blog.exemplo.dev/sitemap-index.xml')).not.toContain('Sitemap');
+  });
+
+  it('libera em production', () => {
+    expect(robotsTxt('production')).toBe('User-agent: *\nAllow: /\n');
+  });
+
+  it('inclui o sitemap em production quando informado', () => {
+    expect(robotsTxt('production', 'https://blog.exemplo.dev/sitemap-index.xml')).toBe(
+      'User-agent: *\nAllow: /\n\nSitemap: https://blog.exemplo.dev/sitemap-index.xml\n',
+    );
   });
 });
 

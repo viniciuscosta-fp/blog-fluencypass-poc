@@ -1,0 +1,5 @@
+name: Vocabulário
+description: Palavras do inglês explicadas com contexto, diferenças de uso e exemplos do dia a dia.
+defaultImage: ../../assets/blog/_defaults/vocabulario.webp
+defaultImageAlt: Imagem padrão da categoria Vocabulário do Blog Fluencypass
+order: 1

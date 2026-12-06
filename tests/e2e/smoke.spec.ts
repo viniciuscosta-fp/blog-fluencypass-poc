@@ -58,6 +58,17 @@ test.describe('home', () => {
   });
 });
 
+test.describe('robots.txt', () => {
+  test('bloqueia todos os robôs fora de production', async ({ request }) => {
+    const response = await request.get('/robots.txt');
+    expect(response.status()).toBe(200);
+    const body = await response.text();
+    expect(body).toContain('User-agent: *');
+    expect(body).toContain('Disallow: /');
+    expect(body).not.toMatch(/^Allow:/m);
+  });
+});
+
 test.describe('404', () => {
   test('URL inexistente responde 404 com noindex', async ({ page }) => {
     const response = await page.goto('/pagina-que-nao-existe/');

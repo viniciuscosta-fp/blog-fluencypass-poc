@@ -274,7 +274,7 @@ Entregas: `docs/PROPOSTA.md` (seção 13), README final, vídeo de 2 a 3 minutos
 |---|---|---|
 | Repositório | Público, conta pessoal | Organização da empresa (privado com plano pago, ou público) |
 | Cloudflare | Conta pessoal | Conta da empresa |
-| Acesso | Só o autor | Marketing opera; tecnologia como administrador de emergência, sem aprovar nada |
+| Acesso | Só o autor; site público com `noindex`, sem Cloudflare Access | Marketing opera; tecnologia como administrador de emergência, sem aprovar nada. Avaliar Cloudflare Access nos previews |
 | Continuidade | Depende do autor | 2FA em todas as contas e runbook de 1 página (deploy, rollback, acesso, incidente) |
 | Domínio | `*.workers.dev`, `noindex` | Subdomínio oficial, `SITE_ENV=production` |
 | Acervo | 5 artigos | Migração priorizada por tráfego |

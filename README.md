@@ -46,4 +46,5 @@ Nenhuma é secreta e o build não precisa de segredo.
 - `CLAUDE.md`: regras do projeto (segurança, SEO, visual, conteúdo)
 - `docs/PROJETO.md`: escopo, fases e critérios de aceite
 - `docs/PROGRESSO.md`: andamento e decisões
+- `docs/DEPLOY.md`: publicação, previews e rollback
 - `docs/marca/`: tokens da Pulse

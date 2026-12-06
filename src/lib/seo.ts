@@ -38,6 +38,16 @@ export function robotsContent(siteEnv: string | undefined, noindex = false): str
   return isIndexable(siteEnv, noindex) ? undefined : 'noindex, nofollow';
 }
 
+/** Conteúdo do robots.txt. Fora de production, bloqueia todos os robôs. */
+export function robotsTxt(siteEnv: string | undefined, sitemapUrl?: string): string {
+  if (!isIndexable(siteEnv)) {
+    return 'User-agent: *\nDisallow: /\n';
+  }
+  const lines = ['User-agent: *', 'Allow: /'];
+  if (sitemapUrl) lines.push('', `Sitemap: ${sitemapUrl}`);
+  return `${lines.join('\n')}\n`;
+}
+
 /**
  * Serializa JSON-LD para dentro de <script>. Escapa `<` para impedir que um
  * texto com `</script>` feche a tag e injete HTML.
