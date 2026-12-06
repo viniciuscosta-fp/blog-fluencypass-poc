@@ -1,0 +1,29 @@
+---
+import { Font } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+import SeoHead from '../components/seo/SeoHead.astro';
+import PocBanner from '../components/organisms/PocBanner.astro';
+import '../styles/global.css';
+
+type Props = ComponentProps<typeof SeoHead>;
+
+const seo = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-instrument-sans" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-zalando-sans" preload={[{ style: 'normal' }]} />
+    <SeoHead {...seo} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <PocBanner />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

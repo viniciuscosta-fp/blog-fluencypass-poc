@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="O endereço que você tentou abrir não existe ou mudou de lugar. Volte para a página inicial do blog."
+  noindex
+>
+  <section class="not-found">
+    <h1>Página não encontrada</h1>
+    <p>O endereço que você tentou abrir não existe ou mudou de lugar.</p>
+    <p><a href="/">Voltar para a página inicial</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: var(--width-prose);
+    margin: 0 auto;
+    padding: var(--space-12) var(--space-4);
+  }
+</style>

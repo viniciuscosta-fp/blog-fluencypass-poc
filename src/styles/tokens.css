@@ -1,0 +1,54 @@
+/*
+ * Tokens próprios do blog. Cores, raio e tracking vêm de pulse-tokens.css;
+ * aqui ficam só tipografia, espaçamento e larguras, referenciando a Pulse quando existe.
+ */
+:root {
+  /* Famílias: as variáveis --font-* são geradas pela API de fontes do Astro */
+  --font-heading: var(--font-zalando-sans);
+  --font-body: var(--font-instrument-sans);
+
+  /* Escala de referência da Pulse: 48/32/20 nos títulos, 16 no corpo */
+  --text-display: 3rem;
+  --text-h1: 2rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.25rem;
+  --text-body: 1rem;
+  --text-prose: 1.125rem;
+  --text-small: 0.875rem;
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-body: 1.6;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --width-prose: 70ch;
+  --width-page: 72rem;
+
+  --color-text: var(--color-gray-900);
+  --color-text-muted: var(--color-gray-600);
+  --color-background: var(--color-base-white);
+  --color-surface: var(--color-gray-50);
+  --color-border: var(--color-gray-200);
+  --color-link: var(--color-brand-600);
+  --color-focus: var(--color-brand-500);
+
+  --radius: var(--radius-base);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-h1: 3rem;
+    --text-h2: 2rem;
+  }
+}

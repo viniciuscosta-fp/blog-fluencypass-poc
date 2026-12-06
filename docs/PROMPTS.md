@@ -69,7 +69,7 @@ Revise o preview de cada PR antes do merge. É o fluxo real; aproveite para grav
 
 ```
 Fase 6 de docs/PROJETO.md. Consulte o astro-docs sobre @astrojs/sitemap, @astrojs/rss,
-endpoints estáticos (robots.txt) e a API de CSP do Astro 6.
+endpoints estáticos (robots.txt) e a API de CSP do Astro 7.
 Implemente e escreva os testes E2E listados nos critérios de aceite.
 ```
 
