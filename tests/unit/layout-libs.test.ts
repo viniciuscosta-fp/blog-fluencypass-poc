@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formatDate, initials, isoDate } from '../../src/lib/format';
 import { PAGE_SIZE, pageUrl, paginate } from '../../src/lib/pagination';
-import { isPublished, publishedSorted, sortByDateDesc } from '../../src/lib/posts';
+import { categoryPath, isPublished, postPath, publishedSorted, sortByDateDesc } from '../../src/lib/posts';
 import { countWords, readingTime, stripMarkdown } from '../../src/lib/reading-time';
 import { relatedPosts } from '../../src/lib/related-posts';
 import { buildToc } from '../../src/lib/toc';
@@ -31,6 +31,11 @@ describe('posts', () => {
     const input = [post('a', '2026-01-01'), post('b', '2026-02-01')];
     sortByDateDesc(input);
     expect(input.map((p) => p.id)).toEqual(['a', 'b']);
+  });
+
+  it('caminhos de artigo e categoria com barra final', () => {
+    expect(postPath('story-ou-stories')).toBe('/story-ou-stories/');
+    expect(categoryPath('vocabulario')).toBe('/category/vocabulario/');
   });
 
   it('publishedSorted remove rascunhos e ordena', () => {

@@ -15,6 +15,15 @@ export function sortByDateDesc<T extends PostLike>(posts: readonly T[]): T[] {
   );
 }
 
+/** Artigos ficam na raiz, com barra final: /{slug}/ */
+export function postPath(id: string): string {
+  return `/${id}/`;
+}
+
+export function categoryPath(id: string): string {
+  return `/category/${id}/`;
+}
+
 export function publishedSorted<T extends PostLike>(posts: readonly T[]): T[] {
   return sortByDateDesc(posts.filter(isPublished));
 }
