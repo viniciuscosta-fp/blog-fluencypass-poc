@@ -1,0 +1,20 @@
+# Textos brutos para publicar (nunca commitar)
+entrada/
+
+# Segredos
+.env
+.env.*
+.dev.vars
+
+# Build e dependências
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Testes
+test-results/
+playwright-report/
+
+# Sistema
+.DS_Store
