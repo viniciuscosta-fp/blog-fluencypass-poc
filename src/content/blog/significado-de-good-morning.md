@@ -37,7 +37,7 @@ No dia a dia, entre amigos, colegas ou família, é muito comum encurtar.
 
 - Morning!: forma curta e informal de good morning.
 - Hey, good morning!: mais descontraído.
-- Rise and shine!: algo como "acorda, dorminhoco", dito para alguém que acabou de acordar.
+- Rise and shine!: algo como "acorda, dorminhoco", dito para alguém que [acabou de acordar](/phrasal-verbs-mais-usados/).
 
 ## Como responder
 

@@ -55,7 +55,7 @@ Exemplos:
 - They live in a three-story house. (Eles moram numa casa de três andares.)
 - The building has twenty stories. (O prédio tem vinte andares.)
 
-Repare que, quando story vem antes de um substantivo como uma característica (three-story house), ele fica no singular, mesmo falando de três andares. Isso acontece porque, em inglês, palavras que funcionam como adjetivo não vão para o plural.
+Repare que, quando story vem antes de um substantivo como uma característica (three-story house), ele fica no singular, mesmo falando de três andares. Isso acontece porque, em inglês, [palavras que funcionam como adjetivo não vão para o plural](/como-se-fala-branco-em-ingles-conheca-todas-as-cores/).
 
 ## Expressões com story
 
