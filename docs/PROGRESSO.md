@@ -10,8 +10,8 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 1. Fundação | concluída | #1 |
 | 2. Deploy e acesso | concluída | #2 |
 | 3. Layout provisório | concluída | #3 |
-| 4. Publicação e campanhas | código pronto, PR aberto; falta o teste do /novo-artigo após o merge | |
-| 5. Conteúdo | pendente | |
+| 4. Publicação e campanhas | concluída | #4 (aceite do /novo-artigo: #5 e #7) |
+| 5. Conteúdo | concluída, PR de links aberto | #5, #7 a #11 |
 | 6. SEO técnico | pendente | |
 | 7. CI, ruleset e Dependabot | pendente | |
 | 8. Entrega | pendente | |
@@ -27,6 +27,32 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - Sem SpecKit no POC
 
 ## Registro
+
+### Fase 5: Conteúdo (2026-12-06)
+
+**Feito:** 5 artigos publicados pelo `/novo-artigo`, cada um no seu PR, com preview conferido antes do merge.
+
+| Artigo | URL | Categoria | Origem | PR |
+|---|---|---|---|---|
+| Story ou stories? Qual o certo e quando usar cada um | `/story-ou-stories/` (slug antigo) | Vocabulário | arquivo | #5 |
+| Significado de good morning e outras formas de cumprimentar em inglês | `/significado-de-good-morning/` (slug antigo) | Vocabulário | issue #6 | #7 |
+| Como se fala branco em inglês? Conheça todas as cores | `/como-se-fala-branco-em-ingles-conheca-todas-as-cores/` (slug antigo) | Vocabulário | arquivo | #8 |
+| Phrasal verbs mais usados em inglês, com exemplos | `/phrasal-verbs-mais-usados/` | Gramática | arquivo | #9 |
+| Inglês para entrevista de emprego: perguntas comuns e como responder | `/ingles-para-entrevista-de-emprego/` | Inglês para a carreira | arquivo | #10 |
+
+Links internos no corpo: cores e story-ou-stories (nos dois sentidos) e good morning para phrasal verbs (#8 e #11). Todos os artigos também se ligam pelo "Leia também".
+
+**Decisões e observações:**
+- **Texto dos autores preservado.** O comando só estruturou (intertítulos, listas, citações); cada PR foi conferido por diff com a entrada. Nenhum texto tinha preço, oferta, promessa da empresa ou instrução embutida.
+- **Slug do good morning.** A issue veio sem slug nas observações. O comando usou o título da issue, que gerou exatamente o slug antigo, e registrou o fato em "Alertas".
+- **Categoria Expressões continua vazia.** O good morning ficou em Vocabulário, como indicado na issue. A página da categoria segue com estado vazio e `noindex`.
+- **Preview com slug longo.** Com o nome da branch longo demais para subdomínio (limite de 63 caracteres), a Cloudflare só gera a URL fixa do build (`<id>-blog-fluencypass-poc...`). O link certo é o do comentário da Cloudflare no PR (registrado em `docs/OPERACAO.md`).
+- **Títulos de 68 e 69 caracteres** (entrevista e good morning) ficaram dentro do limite de 70. Os PRs sugeriram versões até 60 para busca.
+
+**Pendências:**
+- Merge do PR #11 (links internos).
+- Categoria Expressões sem artigo.
+- Nota numérica de Performance do Lighthouse com artigo real (Fase 6 ou 8).
 
 ### Fase 4: Publicação e campanhas (2026-12-06)
 
