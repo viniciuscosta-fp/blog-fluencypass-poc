@@ -41,6 +41,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - **Sem Cloudflare Access no POC.** O link precisa abrir para a liderança sem login. A proteção é `noindex`, `robots.txt` e a faixa de POC. Avaliar o Access nos previews em produção (seção 14 do PROJETO.md).
 - **Build `npm ci && npm run build` com `SKIP_DEPENDENCY_INSTALL=1`.** A doc da Cloudflare não garante que a instalação automática rode `npm ci`; assim o lockfile sempre manda.
 - **Mesmas variáveis para produção e previews** (`SITE_ENV=preview`, `SITE_URL` de produção). O canonical dos previews aponta para produção, o que não importa porque tudo está com `noindex`. Os previews ainda recebem `X-Robots-Tag: noindex` da própria Cloudflare.
+- **`SITE_URL` validada no build** (`src/lib/site-url.ts`, com testes). No primeiro deploy a variável foi salva com um ponto no final, e o canonical saiu `...workers.dev./`. Agora o build falha com a explicação em vez de publicar canonical errado.
 - **Observability desligada.** Sem código para observar, e assim não guardamos log de requisição (LGPD).
 - **Categorias e imagens são provisórias.** Os slugs do blog antigo ainda precisam de confirmação no Search Console (seção 8 do PROJETO.md).
 
