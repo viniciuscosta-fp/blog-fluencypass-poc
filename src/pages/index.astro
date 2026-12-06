@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+import { organizationJsonLd, webSiteJsonLd } from '../lib/seo';
+import { assertContentReferences } from '../lib/content-integrity';
+
+// A home é gerada em todo build: é o ponto onde referência quebrada derruba o build.
+await assertContentReferences();
+
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+  jsonLd={[organizationJsonLd(), webSiteJsonLd(site)]}
+>
+  <section class="intro">
+    <h1>{SITE.name}</h1>
+    <p>{SITE.description}</p>
+    <p class="note">Os artigos entram nas próximas fases do POC.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: var(--width-prose);
+    margin: 0 auto;
+    padding: var(--space-12) var(--space-4);
+  }
+
+  .note {
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import { SITE_ENV } from 'astro:env/server';
+import { SITE } from '../../lib/site';
+import { absoluteUrl, canonicalUrl, pageTitle, robotsContent } from '../../lib/seo';
+import JsonLd from './JsonLd.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Só para conteúdo republicado de outra fonte (frontmatter `canonical`). */
+  canonical?: string;
+  /** Caminho ou URL da imagem de compartilhamento. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonical: canonicalOverride,
+  ogImage,
+  ogImageAlt,
+  ogType = 'website',
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+if (!Astro.site) {
+  throw new Error('Defina `site` no astro.config.mjs: o canonical precisa de URL absoluta.');
+}
+
+const fullTitle = pageTitle(title);
+const canonical = canonicalUrl(Astro.site, Astro.url.pathname, canonicalOverride);
+const robots = robotsContent(SITE_ENV, noindex);
+const imageUrl = ogImage ? absoluteUrl(Astro.site, ogImage) : undefined;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{robots && <meta name="robots" content={robots} />}
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+{imageUrl && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+
+<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+
+{jsonLd.length > 0 && <JsonLd data={jsonLd.length === 1 ? jsonLd[0]! : jsonLd} />}
