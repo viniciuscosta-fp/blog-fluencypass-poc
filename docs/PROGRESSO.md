@@ -9,8 +9,8 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 0. Preparação | pendente | |
 | 1. Fundação | concluída | #1 |
 | 2. Deploy e acesso | concluída | #2 |
-| 3. Layout provisório | concluída, PR aberto | |
-| 4. Publicação e campanhas | pendente | |
+| 3. Layout provisório | concluída | #3 |
+| 4. Publicação e campanhas | em andamento | |
 | 5. Conteúdo | pendente | |
 | 6. SEO técnico | pendente | |
 | 7. CI, ruleset e Dependabot | pendente | |
