@@ -1,0 +1,45 @@
+name: Novo artigo
+description: Envie o texto de um artigo para ser formatado e publicado no blog.
+title: "Novo artigo: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cole o texto do artigo abaixo. Quem publica roda `/novo-artigo #numero-desta-issue` no Claude Code, que formata o texto, abre um pull request e comenta aqui com o link.
+
+        Este repositório é público: não inclua dados pessoais (CPF, e-mail, telefone) nem informações internas. Imagens anexadas aqui não são importadas no POC; o artigo usa a imagem padrão da categoria.
+  - type: input
+    id: titulo
+    attributes:
+      label: Título sugerido
+      description: Pode ser ajustado para busca (até 60 caracteres é o ideal).
+      placeholder: "Ex.: Story ou stories: qual é o certo em inglês?"
+    validations:
+      required: true
+  - type: textarea
+    id: texto
+    attributes:
+      label: Texto do artigo
+      description: Texto completo. Pode usar intertítulos e listas; o texto não será reescrito, só organizado.
+    validations:
+      required: true
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoria
+      options:
+        - Vocabulário
+        - Expressões
+        - Gramática
+        - Inglês para a carreira
+        - Não sei, escolha a mais adequada
+    validations:
+      required: true
+  - type: textarea
+    id: observacoes
+    attributes:
+      label: Observações
+      description: Endereço desejado (slug), links que devem entrar, prazos ou qualquer orientação para a publicação.
+      placeholder: "Ex.: usar o endereço /story-ou-stories/"
+    validations:
+      required: false
