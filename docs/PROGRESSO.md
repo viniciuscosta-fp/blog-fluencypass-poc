@@ -46,6 +46,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - **Fixtures só de teste.** 12 artigos fictícios em `tests/fixtures/blog/` (11 publicados e 1 rascunho) entram só com `BLOG_FIXTURES=1`, com `cacheDir` separado. Um E2E garante que nenhum título de fixture aparece no build real.
 - **CSS embutido no HTML** (`build.inlineStylesheets: 'always'`). O CSS total tem cerca de 4 KB com gzip; embutir removeu duas requisições que bloqueavam a renderização. As tags `<style>` entram nos hashes da CSP na Fase 6.
 - **Sem atributo `style` inline em componente** (o Avatar usa tamanhos por classe), para a CSP não precisar de `unsafe-inline`.
+- **Ponto final na `SITE_URL` passa a ser normalizado, não fatal.** Os builds de preview deste PR continuaram recebendo a variável com ponto depois da correção no dashboard (provavelmente um conjunto de variáveis separado para previews). O domínio com ponto é o mesmo host, então o build remove o ponto e avisa no log. Caminho, `http://`, query e credenciais seguem derrubando o build.
 - **Nome do blog em texto no header**, enquanto o logo segue em aberto.
 - **Cards sem sombra e sem rótulos em caixa alta.** O único destaque visual é a faixa `brand-50` no topo do artigo.
 
