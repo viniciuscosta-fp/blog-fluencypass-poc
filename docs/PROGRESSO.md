@@ -7,7 +7,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | Fase | Status | PR |
 |---|---|---|
 | 0. Preparação | pendente | |
-| 1. Fundação | concluída, PR aberto | |
+| 1. Fundação | concluída, PR aberto | #1 |
 | 2. Deploy e acesso | pendente | |
 | 3. Layout provisório | pendente | |
 | 4. Publicação e campanhas | pendente | |
