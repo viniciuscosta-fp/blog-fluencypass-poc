@@ -9,6 +9,8 @@
 
   /* Escala de referência da Pulse: 48/32/20 nos títulos, 16 no corpo */
   --text-display: 3rem;
+  /* Título do artigo: 32px no celular até 48px no desktop */
+  --text-display-fluid: clamp(2rem, 1.4rem + 2.6vw, 3rem);
   --text-h1: 2rem;
   --text-h2: 1.5rem;
   --text-h3: 1.25rem;

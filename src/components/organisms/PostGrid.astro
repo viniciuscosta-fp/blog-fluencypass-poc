@@ -1,0 +1,51 @@
+---
+import PostCard from '../molecules/PostCard.astro';
+import type { PostImage } from '../../lib/queries';
+
+export interface PostGridItem {
+  href: string;
+  title: string;
+  categoryName: string;
+  pubDate: Date;
+  image: PostImage;
+}
+
+interface Props {
+  items: PostGridItem[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { items, headingLevel = 'h3' } = Astro.props;
+---
+
+<ul class="grid">
+  {
+    items.map((item) => (
+      <li>
+        <PostCard {...item} headingLevel={headingLevel} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-8) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import { ORGANIZATION, SITE } from '../../lib/site';
+import { categoryPath } from '../../lib/posts';
+
+interface Props {
+  categories: { id: string; name: string }[];
+}
+
+const { categories } = Astro.props;
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <p class="name">{SITE.name}</p>
+      <p class="note">Prova de conceito interna. Este não é o blog oficial da Fluencypass.</p>
+    </div>
+    <nav aria-label="Categorias no rodapé">
+      <ul>
+        {
+          categories.map((category) => (
+            <li>
+              <a href={categoryPath(category.id)}>{category.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <p class="org">
+      <a href={ORGANIZATION.url} rel="noopener">Site da {ORGANIZATION.name}</a>
+      <span>© {year} {ORGANIZATION.name}</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-16);
+    background: var(--color-gray-50);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-small);
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--width-page);
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-4);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .name {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-bold);
+    font-size: var(--text-body);
+  }
+
+  .note {
+    color: var(--color-text-muted);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--color-text);
+  }
+
+  .org {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .inner {
+      grid-template-columns: 2fr 2fr 1fr;
+      align-items: start;
+    }
+
+    .org {
+      flex-direction: column;
+    }
+  }
+</style>

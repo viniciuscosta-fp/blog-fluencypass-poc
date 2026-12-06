@@ -1,0 +1,99 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/molecules/Breadcrumb.astro';
+import PostCard from '../components/molecules/PostCard.astro';
+import Pagination from '../components/molecules/Pagination.astro';
+import PostGrid from '../components/organisms/PostGrid.astro';
+import type { CardItem } from '../lib/queries';
+
+type SeoProps = ComponentProps<typeof BaseLayout>;
+
+interface Props extends SeoProps {
+  heading: string;
+  intro?: string | undefined;
+  breadcrumb?: { name: string; href?: string }[] | undefined;
+  items: CardItem[];
+  current: number;
+  total: number;
+  basePath: string;
+  /** Na página 1 da home, o post mais recente ganha destaque. */
+  featureFirst?: boolean;
+  emptyMessage: string;
+}
+
+const { heading, intro, breadcrumb, items, current, total, basePath, featureFirst = false, emptyMessage, ...seo } =
+  Astro.props;
+const featured = featureFirst ? items[0] : undefined;
+const rest = featureFirst ? items.slice(1) : items;
+---
+
+<BaseLayout {...seo}>
+  <div class="listing">
+    <header class="listing-header">
+      {breadcrumb && <Breadcrumb items={breadcrumb} />}
+      <h1>{heading}</h1>
+      {intro && <p class="intro">{intro}</p>}
+    </header>
+
+    {
+      items.length === 0 ? (
+        <p class="empty">{emptyMessage}</p>
+      ) : (
+        <>
+          {featured && (
+            <section class="featured" aria-label="Artigo em destaque">
+              <PostCard {...featured} variant="featured" headingLevel="h2" />
+            </section>
+          )}
+          {rest.length > 0 && (
+            <section aria-label={featured ? 'Mais artigos' : 'Artigos'}>
+              <PostGrid items={rest} headingLevel="h2" />
+            </section>
+          )}
+        </>
+      )
+    }
+
+    <Pagination current={current} total={total} basePath={basePath} />
+  </div>
+</BaseLayout>
+
+<style>
+  .listing {
+    max-width: var(--width-page);
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-4) 0;
+  }
+
+  .listing-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: var(--width-prose);
+    margin-bottom: var(--space-12);
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  .intro {
+    margin: 0;
+    font-size: var(--text-prose);
+    color: var(--color-text-muted);
+  }
+
+  .featured {
+    padding-bottom: var(--space-12);
+    margin-bottom: var(--space-12);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .empty {
+    padding: var(--space-8);
+    border-radius: var(--radius);
+    background: var(--color-gray-50);
+    color: var(--color-text-muted);
+  }
+</style>
