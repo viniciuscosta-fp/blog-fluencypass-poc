@@ -19,8 +19,10 @@ function slugFromFile({ entry }: { entry: string }): string {
 
 const httpsUrl = z.url({ protocol: /^https$/, error: 'Use uma URL completa começando com https://' });
 
-// Artigos fictícios de teste entram só quando o build roda com BLOG_FIXTURES=1 (E2E e screenshots).
-const BLOG_BASE = process.env.BLOG_FIXTURES === '1' ? './tests/fixtures/blog' : './src/content/blog';
+// Artigos e campanhas fictícios de teste entram só quando o build roda com BLOG_FIXTURES=1 (E2E e screenshots).
+const FIXTURES = process.env.BLOG_FIXTURES === '1';
+const BLOG_BASE = FIXTURES ? './tests/fixtures/blog' : './src/content/blog';
+const CAMPAIGNS_BASE = FIXTURES ? './tests/fixtures/campaigns' : './src/content/campaigns';
 
 const blog = defineCollection({
   loader: glob({ base: BLOG_BASE, pattern: '**/*.md', generateId: slugFromFile }),
@@ -79,7 +81,7 @@ const categories = defineCollection({
 });
 
 const campaigns = defineCollection({
-  loader: glob({ base: './src/content/campaigns', pattern: '**/*.{yaml,yml}', generateId: slugFromFile }),
+  loader: glob({ base: CAMPAIGNS_BASE, pattern: '**/*.{yaml,yml}', generateId: slugFromFile }),
   schema: ({ image }) =>
     z
       .object({

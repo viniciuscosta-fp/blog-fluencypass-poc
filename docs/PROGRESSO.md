@@ -9,8 +9,8 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 0. Preparação | pendente | |
 | 1. Fundação | concluída | #1 |
 | 2. Deploy e acesso | concluída | #2 |
-| 3. Layout provisório | concluída, PR aberto | |
-| 4. Publicação e campanhas | pendente | |
+| 3. Layout provisório | concluída | #3 |
+| 4. Publicação e campanhas | código pronto, PR aberto; falta o teste do /novo-artigo após o merge | |
 | 5. Conteúdo | pendente | |
 | 6. SEO técnico | pendente | |
 | 7. CI, ruleset e Dependabot | pendente | |
@@ -27,6 +27,37 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - Sem SpecKit no POC
 
 ## Registro
+
+### Fase 4: Publicação e campanhas (2026-12-06)
+
+**Feito:**
+- `src/lib/campaigns.ts` (`activeCampaign`, `isInPeriod`, `matchesCategory`) com 12 testes: período (início, último dia inteiro, antes e depois), categoria, prioridade e desempates.
+- `ArticleLayout` mostra o `CtaBand` com a campanha ativa para a categoria do artigo. Trocar a campanha é só YAML: provado mudando a prioridade de uma fixture, sem tocar em componente.
+- Campanhas de exemplo em `src/content/campaigns/`: `exemplo-ativa` (01/12/2026 a 31/03/2027) e `exemplo-expirada` (novembro de 2026, com prioridade maior de propósito).
+- Fixtures de campanha com datas fixas (`tests/fixtures/campaigns/`), carregadas com `BLOG_FIXTURES=1`, e E2E: campanha da categoria, campanha geral, nenhuma expirada ou futura, nada nas listagens.
+- Issue Form `.github/ISSUE_TEMPLATE/novo-artigo.yml` (título, texto, categoria, observações), com aviso de que o repositório é público.
+- `/novo-artigo` ajustado:
+  - lê o corpo do formulário
+  - segue o schema final
+  - caminhos exatos de imagem
+  - não baixa imagem anexada em issue
+  - exige working tree limpo
+  - `pubDate` no fuso de São Paulo
+  - roda também `npm run test`
+- `docs/OPERACAO.md`: publicar por arquivo e por issue, conferir preview e trocar campanha.
+
+**Decisões:**
+- **Fim do período inclusivo.** `endDate` vale o dia inteiro: as datas do YAML são meia-noite UTC, e sem isso a campanha sumiria no começo do último dia.
+- **Desempate** por prioridade, depois pelo início mais recente, depois pelo id, para a escolha não variar entre builds.
+- **Imagens anexadas em issue não são importadas.** São conteúdo remoto não confiável; o artigo usa a imagem padrão da categoria e o PR registra em "Alertas".
+- **Texto da campanha de exemplo** provisório, aprovado pelo responsável.
+
+**Pendências:**
+- **Aceite do `/novo-artigo` depois do merge desta fase:**
+  - `/novo-artigo entrada/story-ou-stories.md`
+  - uma issue pelo formulário com o texto do good morning
+  - os dois PRs já contam como Fase 5
+- **Campanha avaliada no build:** muda no site só no próximo build (ver `docs/OPERACAO.md`). Em produção, cron diário.
 
 ### Fase 3: Layout provisório (2026-12-06)
 

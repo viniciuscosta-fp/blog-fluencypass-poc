@@ -9,7 +9,18 @@ import TableOfContents from '../components/organisms/TableOfContents.astro';
 import Faq from '../components/organisms/Faq.astro';
 import AuthorBox from '../components/organisms/AuthorBox.astro';
 import RelatedPosts from '../components/organisms/RelatedPosts.astro';
-import { categoryOf, getAuthor, getCategoryMap, getPublishedPosts, imageOf, toCardItem, type Post } from '../lib/queries';
+import CtaBand from '../components/molecules/CtaBand.astro';
+import {
+  categoryOf,
+  getAuthor,
+  getCampaigns,
+  getCategoryMap,
+  getPublishedPosts,
+  imageOf,
+  toCardItem,
+  type Post,
+} from '../lib/queries';
+import { activeCampaign } from '../lib/campaigns';
 import { categoryPath, postPath } from '../lib/posts';
 import { readingTime } from '../lib/reading-time';
 import { relatedPosts } from '../lib/related-posts';
@@ -23,12 +34,15 @@ interface Props {
 
 const { post } = Astro.props;
 const site = Astro.site!;
-const [categories, author, allPosts] = await Promise.all([
+const [categories, author, allPosts, campaigns] = await Promise.all([
   getCategoryMap(),
   getAuthor(post.data.author.id),
   getPublishedPosts(),
+  getCampaigns(),
 ]);
 const category = categoryOf(post, categories);
+// Avaliada no momento do build: campanha que começa ou termina precisa de novo deploy.
+const campaign = activeCampaign(campaigns, { now: new Date(), categoryId: category.id });
 const hero = imageOf(post, category);
 const { Content, headings } = await render(post);
 const toc = buildToc(headings);
@@ -109,7 +123,18 @@ const jsonLd = [
         </ul>
       )}
 
-      {/* A faixa de campanha (CtaBand) entra aqui na Fase 4. */}
+      {
+        campaign && (
+          <CtaBand
+            title={campaign.data.title}
+            text={campaign.data.text}
+            ctaLabel={campaign.data.ctaLabel}
+            ctaUrl={campaign.data.ctaUrl}
+            image={campaign.data.image}
+            imageAlt={campaign.data.imageAlt}
+          />
+        )
+      }
 
       <Faq items={post.data.faq ?? []} />
       <AuthorBox
