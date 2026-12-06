@@ -1,5 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/atoms/Button.astro';
+import { getCategories } from '../lib/queries';
+import { categoryPath } from '../lib/posts';
+
+const categories = await getCategories();
 ---
 
 <BaseLayout
@@ -8,9 +13,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   noindex
 >
   <section class="not-found">
+    <p class="code" aria-hidden="true">404</p>
     <h1>Página não encontrada</h1>
-    <p>O endereço que você tentou abrir não existe ou mudou de lugar.</p>
-    <p><a href="/">Voltar para a página inicial</a></p>
+    <p>O endereço que você tentou abrir não existe ou mudou de lugar. Confira o link ou siga por um destes caminhos.</p>
+    <Button href="/">Ir para a página inicial</Button>
+    <ul>
+      {
+        categories.map((category) => (
+          <li>
+            <a href={categoryPath(category.id)}>{category.data.name}</a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 </BaseLayout>
 
@@ -18,6 +33,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .not-found {
     max-width: var(--width-prose);
     margin: 0 auto;
-    padding: var(--space-12) var(--space-4);
+    padding: var(--space-16) var(--space-4) 0;
+  }
+
+  .code {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 6rem;
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    letter-spacing: var(--tracking-tighter);
+    color: var(--color-brand-500);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
   }
 </style>

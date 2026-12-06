@@ -1,0 +1,53 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { initials } from '../../lib/format';
+
+interface Props {
+  name: string;
+  image?: ImageMetadata | undefined;
+  size?: 'md' | 'lg';
+}
+
+// Tamanhos fixos por classe: atributo style inline seria barrado pela CSP.
+const { name, image, size = 'md' } = Astro.props;
+const pixels = size === 'lg' ? 64 : 40;
+---
+
+{
+  image ? (
+    <Image class:list={['avatar', size]} src={image} alt="" width={pixels} height={pixels} />
+  ) : (
+    <span class:list={['avatar', 'initials', size]} aria-hidden="true">
+      {initials(name)}
+    </span>
+  )
+}
+
+<style>
+  .avatar {
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .md {
+    width: 40px;
+    height: 40px;
+    font-size: var(--text-small);
+  }
+
+  .lg {
+    width: 64px;
+    height: 64px;
+    font-size: var(--text-h3);
+  }
+
+  .initials {
+    display: inline-grid;
+    place-items: center;
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+    font-family: var(--font-heading);
+    font-weight: var(--weight-bold);
+  }
+</style>

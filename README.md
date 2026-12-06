@@ -25,10 +25,11 @@ npm run dev
 |---|---|
 | `npm run dev` | Servidor de desenvolvimento |
 | `npm run build` | Build estático em `dist/` |
+| `npm run build:fixtures` | Build com os artigos fictícios de `tests/fixtures/blog/` em `dist-fixtures/` (usado pelo E2E; nunca vai para produção) |
 | `npm run preview` | Serve `dist/` com `wrangler dev` (respeita `_redirects`, `_headers` e a página 404) |
 | `npm run check` | Tipos e schema do conteúdo (`astro check`) |
 | `npm run test` | Testes unitários (Vitest) |
-| `npm run test:e2e` | Testes E2E (Playwright) contra o `preview`; exige `npm run build` antes |
+| `npm run test:e2e` | Testes E2E (Playwright): site real em `dist/` (exige `npm run build` antes) e templates com fixtures, que ele mesmo gera |
 | `npm run guard:content` | Bloqueia HTML ativo e arquivos proibidos nas pastas de conteúdo |
 | `npm run verify` | Tudo acima, na ordem: check, test, build, guard:content, test:e2e |
 

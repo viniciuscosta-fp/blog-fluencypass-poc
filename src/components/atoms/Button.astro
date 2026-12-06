@@ -1,0 +1,46 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+}
+
+const { href, variant = 'primary' } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+
+<a class:list={['button', variant]} href={href} {...external ? { rel: 'noopener' } : {}}>
+  <slot />
+</a>
+
+<style>
+  .button {
+    display: inline-block;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    border: 2px solid var(--color-brand-500);
+  }
+
+  .primary {
+    background: var(--color-brand-600);
+    border-color: var(--color-brand-600);
+    color: var(--color-base-white);
+  }
+
+  .primary:hover {
+    background: var(--color-brand-700);
+    border-color: var(--color-brand-700);
+    color: var(--color-base-white);
+  }
+
+  .secondary {
+    background: transparent;
+    color: var(--color-brand-700);
+  }
+
+  .secondary:hover {
+    background: var(--color-brand-50);
+    color: var(--color-brand-700);
+  }
+</style>

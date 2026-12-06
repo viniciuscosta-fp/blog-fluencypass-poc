@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import type { PostImage } from '../../lib/queries';
+import { formatDate, isoDate } from '../../lib/format';
+
+interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  categoryName: string;
+  pubDate: Date;
+  image: PostImage;
+  variant?: 'default' | 'featured';
+  headingLevel?: 'h2' | 'h3';
+}
+
+const {
+  href,
+  title,
+  description,
+  categoryName,
+  pubDate,
+  image,
+  variant = 'default',
+  headingLevel: Heading = 'h3',
+} = Astro.props;
+const featured = variant === 'featured';
+---
+
+<article class:list={['card', variant]}>
+  <Image
+    class="cover"
+    src={image.src}
+    alt={image.alt}
+    width={featured ? 960 : 480}
+    height={featured ? 540 : 270}
+    widths={featured ? [480, 720, 960] : [360, 480]}
+    sizes={featured ? '(min-width: 64rem) 60vw, 100vw' : '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw'}
+    priority={featured}
+  />
+  <div class="body">
+    <p class="category">{categoryName}</p>
+    <Heading class="title"><a href={href}>{title}</a></Heading>
+    {featured && description && <p class="description">{description}</p>}
+    <p class="date"><time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time></p>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .category {
+    font-size: var(--text-small);
+    font-weight: var(--weight-semibold);
+    color: var(--color-brand-700);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--text-h3);
+  }
+
+  .title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* O card inteiro é clicável, mas só o título é o link (um único ponto de foco). */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card:hover .title a {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.title a:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+    border-radius: var(--radius);
+  }
+
+  .date {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .description {
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .featured {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .featured .title {
+      font-size: var(--text-h2);
+    }
+  }
+</style>

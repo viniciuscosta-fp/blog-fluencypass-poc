@@ -1,0 +1,57 @@
+---
+import type { ImageMetadata } from 'astro';
+import Avatar from '../atoms/Avatar.astro';
+import { formatDate, isoDate } from '../../lib/format';
+
+interface Props {
+  name: string;
+  avatar?: ImageMetadata | undefined;
+  pubDate: Date;
+  updatedDate?: Date | undefined;
+  readingMinutes: number;
+}
+
+const { name, avatar, pubDate, updatedDate, readingMinutes } = Astro.props;
+---
+
+<div class="byline">
+  <Avatar name={name} image={avatar} />
+  <div class="meta">
+    <p class="author">Por {name}</p>
+    <p class="dates">
+      <span>Publicado em <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time></span>
+      {
+        updatedDate && (
+          <span>
+            Atualizado em <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
+          </span>
+        )
+      }
+      <span>Leitura de {readingMinutes} min</span>
+    </p>
+  </div>
+</div>
+
+<style>
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .author {
+    font-weight: var(--weight-semibold);
+  }
+
+  .dates {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+</style>

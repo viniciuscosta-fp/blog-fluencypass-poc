@@ -1,0 +1,25 @@
+---
+import PostGrid, { type PostGridItem } from './PostGrid.astro';
+
+interface Props {
+  items: PostGridItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Leia também</h2>
+      <PostGrid items={items} />
+    </section>
+  )
+}
+
+<style>
+  .related {
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--color-border);
+  }
+</style>

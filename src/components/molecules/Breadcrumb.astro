@@ -1,0 +1,54 @@
+---
+interface Props {
+  items: { name: string; href?: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="Trilha de navegação">
+  <ol>
+    {
+      items.map((item, index) =>
+        item.href && index < items.length - 1 ? (
+          <li>
+            <a href={item.href}>{item.name}</a>
+          </li>
+        ) : (
+          <li aria-current="page">{item.name}</li>
+        ),
+      )
+    }
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  li + li::before {
+    content: '/';
+    margin-right: var(--space-2);
+    color: var(--color-gray-400);
+  }
+
+  a {
+    color: var(--color-text-muted);
+  }
+
+  a:hover {
+    color: var(--color-brand-700);
+  }
+
+  [aria-current='page'] {
+    color: var(--color-text);
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+import Icon from '../atoms/Icon.astro';
+import { SITE } from '../../lib/site';
+import { categoryPath } from '../../lib/posts';
+
+interface Props {
+  categories: { id: string; name: string }[];
+  currentPath: string;
+}
+
+const { categories, currentPath } = Astro.props;
+const links = categories.map((category) => ({ href: categoryPath(category.id), name: category.name }));
+const isCurrent = (href: string) => currentPath === href || currentPath.startsWith(`${href}page/`);
+---
+
+<header class="site-header">
+  <div class="inner">
+    <a class="wordmark" href="/">{SITE.name}</a>
+
+    <nav class="nav-desktop" aria-label="Categorias">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                {link.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Menu mobile sem JavaScript: <details> abre e fecha com teclado nativamente. -->
+    <details class="nav-mobile">
+      <summary>
+        <span class="icon-open"><Icon name="menu" /></span>
+        <span class="icon-close"><Icon name="close" /></span>
+        Menu
+      </summary>
+      <nav aria-label="Categorias">
+        <ul>
+          {
+            links.map((link) => (
+              <li>
+                <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                  {link.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-background);
+  }
+
+  .inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    max-width: var(--width-page);
+    margin: 0 auto;
+    padding: var(--space-4);
+  }
+
+  .wordmark {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .wordmark:hover {
+    color: var(--color-brand-700);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: block;
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: var(--weight-semibold);
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .icon-open,
+  .icon-close {
+    display: inline-flex;
+  }
+
+  .icon-close,
+  details[open] .icon-open {
+    display: none;
+  }
+
+  details[open] .icon-close {
+    display: inline-flex;
+  }
+
+  .nav-mobile nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: var(--space-2) var(--space-4) var(--space-4);
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav-mobile a {
+    padding: var(--space-3) 0;
+  }
+
+  @media (min-width: 48rem) {
+    .nav-mobile {
+      display: none;
+    }
+
+    .nav-desktop {
+      display: block;
+    }
+
+    .nav-desktop ul {
+      display: flex;
+      gap: var(--space-6);
+    }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Button from '../atoms/Button.astro';
+
+// Só a apresentação. Qual campanha aparece é decidido em src/lib/campaigns.ts (Fase 4).
+interface Props {
+  title: string;
+  text?: string | undefined;
+  ctaLabel: string;
+  ctaUrl: string;
+  image?: ImageMetadata | undefined;
+  imageAlt?: string | undefined;
+}
+
+const { title, text, ctaLabel, ctaUrl, image, imageAlt } = Astro.props;
+---
+
+<aside class="cta" aria-label="Campanha">
+  {image && imageAlt && <Image class="image" src={image} alt={imageAlt} width={240} height={160} />}
+  <div class="content">
+    <p class="title">{title}</p>
+    {text && <p class="text">{text}</p>}
+    <Button href={ctaUrl}>{ctaLabel}</Button>
+  </div>
+</aside>
+
+<style>
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-8);
+    border-radius: var(--radius);
+    background: var(--color-brand-50);
+    border-left: 6px solid var(--color-brand-500);
+  }
+
+  .image {
+    border-radius: var(--radius);
+  }
+
+  .content {
+    flex: 1 1 18rem;
+  }
+
+  .title {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .text {
+    margin-bottom: var(--space-4);
+  }
+</style>

@@ -3,11 +3,15 @@ import { Font } from 'astro:assets';
 import type { ComponentProps } from 'astro/types';
 import SeoHead from '../components/seo/SeoHead.astro';
 import PocBanner from '../components/organisms/PocBanner.astro';
+import Header from '../components/organisms/Header.astro';
+import Footer from '../components/organisms/Footer.astro';
+import { getCategories } from '../lib/queries';
 import '../styles/global.css';
 
 type Props = ComponentProps<typeof SeoHead>;
 
 const seo = Astro.props;
+const categories = (await getCategories()).map((category) => ({ id: category.id, name: category.data.name }));
 ---
 
 <!doctype html>
@@ -22,8 +26,10 @@ const seo = Astro.props;
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <PocBanner />
+    <Header categories={categories} currentPath={Astro.url.pathname} />
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
+    <Footer categories={categories} />
   </body>
 </html>

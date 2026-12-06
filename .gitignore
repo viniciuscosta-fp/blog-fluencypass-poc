@@ -9,6 +9,7 @@ entrada/
 # Build e dependências
 node_modules/
 dist/
+dist-fixtures/
 .astro/
 .wrangler/
 

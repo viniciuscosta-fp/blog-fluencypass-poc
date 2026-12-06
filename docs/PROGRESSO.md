@@ -7,9 +7,9 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | Fase | Status | PR |
 |---|---|---|
 | 0. Preparação | pendente | |
-| 1. Fundação | concluída, PR aberto | #1 |
-| 2. Deploy e acesso | concluída, PR aberto | #2 |
-| 3. Layout provisório | pendente | |
+| 1. Fundação | concluída | #1 |
+| 2. Deploy e acesso | concluída | #2 |
+| 3. Layout provisório | concluída, PR aberto | |
 | 4. Publicação e campanhas | pendente | |
 | 5. Conteúdo | pendente | |
 | 6. SEO técnico | pendente | |
@@ -27,6 +27,38 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - Sem SpecKit no POC
 
 ## Registro
+
+### Fase 3: Layout provisório (2026-12-06)
+
+**Feito:**
+- Templates de artigo, home (destaque + grade), categoria, paginação (`/page/n/` e `/category/{slug}/page/n/`) e 404, com header, footer e menu mobile em `<details>`.
+- Componentes em Atomic Design:
+  - átomos: Button, Tag, Avatar, Icon
+  - moléculas: PostCard, AuthorByline, Breadcrumb, CtaBand (só visual), Pagination
+  - organismos: Header, Footer, PostGrid, TableOfContents, RelatedPosts, AuthorBox, Faq
+  - templates: BaseLayout, ArticleLayout, ListingLayout
+- Funções puras com teste em `src/lib/`: `posts`, `pagination`, `reading-time`, `related-posts`, `toc`, `format`. A camada `queries.ts` lê as collections.
+- Artigo com breadcrumb, `h1`, byline, imagem principal (`priority`), sumário, `prose.css`, tags, FAQ, autor e 3 relacionados. JSON-LD `BlogPosting` + `BreadcrumbList` e `og:image` 1200x630 gerado por `getImage()`.
+- Categoria com JSON-LD `BreadcrumbList`. Categoria sem artigo mostra estado vazio e sai com `noindex`.
+- E2E separado em dois projetos: `site` (build real) e `template` (build com fixtures). Os dois rodam em 1440px e 390px.
+
+**Decisões:**
+- **Fixtures só de teste.** 12 artigos fictícios em `tests/fixtures/blog/` (11 publicados e 1 rascunho) entram só com `BLOG_FIXTURES=1`, com `cacheDir` separado. Um E2E garante que nenhum título de fixture aparece no build real.
+- **CSS embutido no HTML** (`build.inlineStylesheets: 'always'`). O CSS total tem cerca de 4 KB com gzip; embutir removeu duas requisições que bloqueavam a renderização. As tags `<style>` entram nos hashes da CSP na Fase 6.
+- **Sem atributo `style` inline em componente** (o Avatar usa tamanhos por classe), para a CSP não precisar de `unsafe-inline`.
+- **Variáveis por branch no Workers Builds.** Os builds deste PR falharam com a `SITE_URL` antiga (com ponto) mesmo depois da correção em produção e na base de previews: cada branch guarda uma cópia própria das variáveis. Corrigido no dashboard; a validação estrita da `SITE_URL` foi mantida. Registrado em `docs/DEPLOY.md`.
+- **Nome do blog em texto no header**, enquanto o logo segue em aberto.
+- **Cards sem sombra e sem rótulos em caixa alta.** O único destaque visual é a faixa `brand-50` no topo do artigo.
+
+**Medição (MCP do Chrome DevTools, build de fixtures com `SITE_ENV=production`, só local):**
+- Lighthouse no artigo e na home, mobile e desktop: Acessibilidade 100, Boas práticas 100, SEO 100.
+- A auditoria do MCP não inclui a categoria Performance, que medi por trace. Mobile com CPU 4x mais lenta e rede 4G lenta: LCP 1,38 s, CLS 0, nenhum JavaScript na página (então nada de bloqueio de thread). Essas métricas ficam dentro da faixa de nota acima de 95, mas a nota numérica da categoria Performance não foi gerada.
+- O SEO só chega a 100 com `SITE_ENV=production`. Com `noindex`, o próprio Lighthouse reprova a indexação, por definição.
+
+**Pendências:**
+- `CtaBand` ligado às campanhas (Fase 4).
+- Nota numérica de Performance do Lighthouse: gerar no Chrome (DevTools > Lighthouse) ou com o MCP numa versão que inclua a categoria.
+- Logo, favicon e `og:image` padrão do site (em aberto).
 
 ### Fase 2: Deploy e acesso (2026-12-06)
 

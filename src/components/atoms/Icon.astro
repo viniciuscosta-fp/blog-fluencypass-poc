@@ -1,0 +1,27 @@
+---
+interface Props {
+  name: 'menu' | 'close';
+  size?: number;
+}
+
+const { name, size = 20 } = Astro.props;
+
+const paths: Record<Props['name'], string> = {
+  menu: 'M3 6h18M3 12h18M3 18h18',
+  close: 'M6 6l12 12M18 6L6 18',
+};
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={paths[name]} />
+</svg>

@@ -1,0 +1,48 @@
+---
+import type { ImageMetadata } from 'astro';
+import Avatar from '../atoms/Avatar.astro';
+
+interface Props {
+  name: string;
+  role: string;
+  bio: string;
+  avatar?: ImageMetadata | undefined;
+}
+
+const { name, role, bio, avatar } = Astro.props;
+---
+
+<section class="author-box" aria-label="Sobre o autor">
+  <Avatar name={name} image={avatar} size="lg" />
+  <div>
+    <p class="name">{name}</p>
+    <p class="role">{role}</p>
+    <p class="bio">{bio}</p>
+  </div>
+</section>
+
+<style>
+  .author-box {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    padding: var(--space-6);
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .name {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-bold);
+  }
+
+  .role {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+</style>

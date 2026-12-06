@@ -1,0 +1,195 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '../components/molecules/Breadcrumb.astro';
+import AuthorByline from '../components/molecules/AuthorByline.astro';
+import Tag from '../components/atoms/Tag.astro';
+import TableOfContents from '../components/organisms/TableOfContents.astro';
+import Faq from '../components/organisms/Faq.astro';
+import AuthorBox from '../components/organisms/AuthorBox.astro';
+import RelatedPosts from '../components/organisms/RelatedPosts.astro';
+import { categoryOf, getAuthor, getCategoryMap, getPublishedPosts, imageOf, toCardItem, type Post } from '../lib/queries';
+import { categoryPath, postPath } from '../lib/posts';
+import { readingTime } from '../lib/reading-time';
+import { relatedPosts } from '../lib/related-posts';
+import { buildToc } from '../lib/toc';
+import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd, canonicalUrl } from '../lib/seo';
+import '../styles/prose.css';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const site = Astro.site!;
+const [categories, author, allPosts] = await Promise.all([
+  getCategoryMap(),
+  getAuthor(post.data.author.id),
+  getPublishedPosts(),
+]);
+const category = categoryOf(post, categories);
+const hero = imageOf(post, category);
+const { Content, headings } = await render(post);
+const toc = buildToc(headings);
+const minutes = readingTime(post.body ?? '');
+
+const related = relatedPosts(post, allPosts).map((item) => toCardItem(item, categories));
+
+const ogImage = await getImage({ src: hero.src, width: 1200, height: 630, format: 'jpg' });
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: category.data.name, path: categoryPath(category.id) },
+  { name: post.data.title, path: postPath(post.id) },
+];
+
+const jsonLd = [
+  blogPostingJsonLd({
+    title: post.data.title,
+    description: post.data.description,
+    url: canonicalUrl(site, postPath(post.id), post.data.canonical),
+    imageUrl: absoluteUrl(site, ogImage.src),
+    pubDate: post.data.pubDate,
+    updatedDate: post.data.updatedDate,
+    authorName: author.data.name,
+    categoryName: category.data.name,
+    tags: post.data.tags,
+  }),
+  breadcrumbJsonLd(site, crumbs),
+];
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonical={post.data.canonical}
+  ogImage={ogImage.src}
+  ogImageAlt={hero.alt}
+  ogType="article"
+  noindex={post.data.noindex}
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <header class="article-header">
+      <div class="header-inner">
+        <Breadcrumb items={crumbs.map((crumb) => ({ name: crumb.name, href: crumb.path }))} />
+        <Tag label={category.data.name} href={categoryPath(category.id)} />
+        <h1>{post.data.title}</h1>
+        <p class="lead">{post.data.description}</p>
+        <AuthorByline
+          name={author.data.name}
+          avatar={author.data.avatar}
+          pubDate={post.data.pubDate}
+          updatedDate={post.data.updatedDate}
+          readingMinutes={minutes}
+        />
+      </div>
+    </header>
+
+    <Image
+      class="hero"
+      src={hero.src}
+      alt={hero.alt}
+      width={960}
+      height={540}
+      widths={[480, 720, 960]}
+      sizes="(min-width: 60rem) 960px, 100vw"
+      priority
+    />
+
+    <div class="column">
+      <TableOfContents items={toc} />
+      <div class="prose">
+        <Content />
+      </div>
+
+      {post.data.tags.length > 0 && (
+        <ul class="tags" aria-label="Tags">
+          {post.data.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      )}
+
+      {/* A faixa de campanha (CtaBand) entra aqui na Fase 4. */}
+
+      <Faq items={post.data.faq ?? []} />
+      <AuthorBox
+        name={author.data.name}
+        role={author.data.role}
+        bio={author.data.bio}
+        avatar={author.data.avatar}
+      />
+    </div>
+
+    <div class="related-wrap">
+      <RelatedPosts items={related} />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-header {
+    background: var(--color-brand-50);
+    padding: var(--space-8) var(--space-4) var(--space-16);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: var(--width-prose);
+    margin: 0 auto;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--text-display-fluid);
+  }
+
+  .lead {
+    margin: 0;
+    font-size: var(--text-prose);
+    color: var(--color-gray-700);
+  }
+
+  .hero {
+    display: block;
+    width: calc(100% - 2 * var(--space-4));
+    max-width: 960px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: calc(-1 * var(--space-8)) auto 0;
+    border-radius: var(--radius);
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    max-width: var(--width-prose);
+    margin: var(--space-12) auto 0;
+    padding: 0 var(--space-4);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius);
+    background: var(--color-gray-100);
+    font-size: var(--text-small);
+  }
+
+  .related-wrap {
+    max-width: var(--width-page);
+    margin: var(--space-16) auto 0;
+    padding: 0 var(--space-4);
+  }
+</style>
