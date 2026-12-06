@@ -27,9 +27,7 @@ Durante o POC, produção e previews saem com `noindex` e `robots.txt` com `Disa
    | `SITE_ENV` | `preview` | Qualquer valor diferente de `production` mantém o `noindex` |
    | `SITE_URL` | `https://blog-fluencypass-poc.<subdominio>.workers.dev` | Base do canonical e das URLs absolutas |
 
-   A `SITE_URL` não pode ter caminho depois do domínio nem usar `http://`; nesses casos o build falha com a explicação. Um ponto no final do domínio é removido automaticamente, com aviso `[site-url]` no log do build.
-
-   Os builds de preview (branches que não são `main`) podem usar um conjunto de variáveis separado do de produção. Ao mudar uma variável, confira os dois.
+   A `SITE_URL` não pode terminar com ponto nem ter caminho depois do domínio. Um valor fora desse formato faz o build falhar com mensagem explicando o problema.
 
    Nenhuma dessas variáveis é segredo. O build não precisa de token além do que a própria Cloudflare gera para o deploy.
 
