@@ -1,38 +1,20 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { expectBaseSeo, expectNoExecutableScripts, jsonLdTypes } from '../helpers';
 
-async function jsonLdBlocks(page: Page): Promise<unknown[]> {
-  const raw = await page.locator('script[type="application/ld+json"]').allTextContents();
-  return raw.flatMap((text) => {
-    const parsed: unknown = JSON.parse(text);
-    return Array.isArray(parsed) ? parsed : [parsed];
-  });
-}
+// Site real (dist/). Conteúdo de teste nunca pode aparecer aqui.
 
 test.describe('home', () => {
-  test('tem SEO básico e faixa de POC', async ({ page }) => {
+  test('tem SEO básico, noindex e faixa de POC', async ({ page }) => {
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
-
-    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-    await expect(page.locator('h1')).toHaveCount(1);
+    await expectBaseSeo(page);
     await expect(page).toHaveTitle(/Blog Fluencypass/);
-
-    const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description?.length ?? 0).toBeGreaterThan(50);
-
-    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-    expect(canonical).toMatch(/^https:\/\/.+\/$/);
 
     // Nenhum build do POC é production: sempre noindex.
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
-
-    await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
-    await expect(page.locator('meta[name="twitter:card"]')).toHaveCount(1);
-
-    const types = (await jsonLdBlocks(page)).map((block) => (block as { '@type'?: string })['@type']);
-    expect(types).toEqual(expect.arrayContaining(['Organization', 'WebSite']));
-
-    await expect(page.getByText('Prova de conceito interna. Este não é o blog oficial da Fluencypass.')).toBeVisible();
+    expect(await jsonLdTypes(page)).toEqual(expect.arrayContaining(['Organization', 'WebSite']));
+    await expect(page.getByText('Prova de conceito interna. Este não é o blog oficial da Fluencypass.').first()).toBeVisible();
+    await expectNoExecutableScripts(page);
   });
 
   test('skip link leva ao conteúdo', async ({ page, isMobile }) => {
@@ -49,12 +31,21 @@ test.describe('home', () => {
   test('fontes são servidas pelo próprio site', async ({ page }) => {
     const external: string[] = [];
     page.on('request', (request) => {
-      const url = new URL(request.url());
-      if (url.hostname !== 'localhost') external.push(request.url());
+      if (new URL(request.url()).hostname !== 'localhost') external.push(request.url());
     });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     expect(external).toEqual([]);
+  });
+});
+
+test.describe('conteúdo de teste', () => {
+  test('nenhum artigo de fixture vaza para o build real', async ({ page, request }) => {
+    await page.goto('/');
+    await expect(page.locator('body')).not.toContainText('Exemplo:');
+    await page.goto('/category/vocabulario/');
+    await expect(page.locator('body')).not.toContainText('Exemplo:');
+    expect((await request.get('/exemplo-artigo-completo/')).status()).toBe(404);
   });
 });
 
