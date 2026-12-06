@@ -6,6 +6,11 @@ import { postPath, publishedSorted } from './posts';
 export type Post = CollectionEntry<'blog'>;
 export type Category = CollectionEntry<'categories'>;
 export type Author = CollectionEntry<'authors'>;
+export type Campaign = CollectionEntry<'campaigns'>;
+
+export async function getCampaigns(): Promise<Campaign[]> {
+  return getCollection('campaigns');
+}
 
 export interface PostImage {
   src: ImageMetadata;

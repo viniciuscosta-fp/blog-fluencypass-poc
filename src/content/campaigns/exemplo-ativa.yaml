@@ -1,0 +1,10 @@
+# Campanha de exemplo (provisória). Para trocar a faixa, edite este arquivo ou copie para um novo.
+# Datas no formato AAAA-MM-DD; o último dia vale inteiro. Sem "categories", aparece em todos os artigos.
+type: article-cta
+title: Pratique o inglês que você aprendeu aqui
+text: Conheça as aulas da Fluencypass.
+ctaLabel: Conhecer a Fluencypass
+ctaUrl: https://www.fluencypass.com/
+startDate: 2026-12-01
+endDate: 2027-03-31
+priority: 0

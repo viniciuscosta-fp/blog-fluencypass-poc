@@ -1,0 +1,10 @@
+# Exemplo de campanha encerrada: fica no repositório, mas não aparece no site.
+# A prioridade maior é proposital: se o filtro de período falhar, ela tomaria o lugar da ativa.
+type: article-cta
+title: Campanha de exemplo encerrada em novembro
+text: Este texto não deve aparecer no site.
+ctaLabel: Ver campanha encerrada
+ctaUrl: https://www.fluencypass.com/
+startDate: 2026-11-01
+endDate: 2026-11-30
+priority: 10
