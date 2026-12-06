@@ -1,0 +1,5 @@
+name: Gramática
+description: Regras e estruturas do inglês explicadas de forma direta, com exemplos para fixar.
+defaultImage: ../../assets/blog/_defaults/gramatica.webp
+defaultImageAlt: Imagem padrão da categoria Gramática do Blog Fluencypass
+order: 3
