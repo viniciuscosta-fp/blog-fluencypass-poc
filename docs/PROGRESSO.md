@@ -12,7 +12,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 3. Layout provisório | concluída | #3 |
 | 4. Publicação e campanhas | concluída | #4 (aceite do /novo-artigo: #5 e #7) |
 | 5. Conteúdo | concluída | #5, #7 a #12 |
-| 6. SEO técnico | em andamento | |
+| 6. SEO técnico | concluída, PR aberto | |
 | 7. CI, ruleset e Dependabot | pendente | |
 | 8. Entrega | pendente | |
 
@@ -27,6 +27,46 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - Sem SpecKit no POC
 
 ## Registro
+
+### Fase 6: SEO técnico (2026-12-06)
+
+**Feito:**
+- **Sitemap** com `@astrojs/sitemap` 3.7.6 (`/sitemap-index.xml`): artigos com `lastmod` (de `updatedDate` ou `pubDate`), categorias com artigos e paginação. Ficam fora rascunhos, artigos com `noindex`, categorias vazias e a 404.
+- **RSS** com `@astrojs/rss` 4.0.19 (`/rss.xml`): artigos publicados e indexáveis, com categoria e `pt-BR`. Link `rel="alternate"` em todas as páginas.
+- **`robots.txt`:** em `production` anuncia o sitemap; fora dele continua `Disallow: /`.
+- **`public/_redirects`:** `/feed` e `/feed/` para `/rss.xml` (endereço do feed do WordPress) e dois exemplos de categoria renomeada, marcados como exemplo no arquivo.
+- **`public/_headers`:**
+  - em todas as URLs: `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY`, `frame-ancestors 'none'`, HSTS e COOP
+  - em `/_astro/*`: cache `immutable`
+- **`X-Robots-Tag: noindex`** acrescentado ao `_headers` no build quando `SITE_ENV` não é `production`. A produção no workers.dev passa a mandar o cabeçalho também.
+- **CSP pela API nativa** (`security.csp`):
+  - `default-src 'self'`, `img-src 'self' data:`, `font-src 'self'`, `connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`, `frame-src 'none'`, `upgrade-insecure-requests`
+  - `script-src` e `style-src` com hashes gerados pelo Astro
+  - **sem `unsafe-inline` e sem `unsafe-eval`**
+- **`SeoHead`:** `article:published_time`, `article:modified_time` e `article:section` nos artigos; `og:image` 1200x630 nas categorias.
+- **E2E:**
+  - SEO em **todo** artigo, com a lista vinda do RSS: `h1`, title, description, canonical, `og:image` respondendo 200 e JSON-LD válido
+  - sitemap
+  - cabeçalhos
+  - nenhuma violação de CSP no console
+  - os quatro 301
+  - exclusões do sitemap e do RSS com fixtures (rascunho e `noindex`)
+
+**Decisões:**
+- **Página com `noindex` próprio e noindex do ambiente.** O `SeoHead` marca com `data-page-noindex` o noindex que vem da página. O sitemap lê o HTML gerado e exclui só as páginas marcadas. Sem isso, como todas as páginas do POC têm noindex de ambiente, o sitemap ficaria vazio, ou passaria a listar páginas que não deviam entrar quando o site virar `production`.
+- **`_headers` fixo mais a regra por ambiente.** O arquivo em `public/` é a fonte da verdade; só o `X-Robots-Tag`, que depende de `SITE_ENV`, é acrescentado no build (`src/lib/headers.ts`, com teste).
+- **Realce de código desligado** (`markdown.syntaxHighlight: false`). O Shiki usa estilos inline, que a CSP bloquearia. Os artigos não têm código.
+- **Versões com cooldown:** 3.7.6 e 4.0.19 em vez das de 01/12. `npm audit` sem vulnerabilidades.
+
+**Medição** (MCP do Chrome DevTools, build local com `SITE_ENV=production`, artigo story-ou-stories):
+- Lighthouse mobile: Acessibilidade 100, Boas práticas 100, SEO 100. A CSP não derrubou nenhuma nota.
+- Nenhuma violação de CSP no console. Fontes e imagem carregadas.
+- O Lighthouse aponta, como informativo: (1) a CSP está em `<meta>` (limite do site estático) e pode ser repetida num cabeçalho em produção; (2) o HSTS não tem `includeSubDomains`/`preload`, e o `workers.dev` já está na lista de preload.
+
+**Pendências:**
+- Lista real de redirects a partir do Search Console (produção).
+- CSP também como cabeçalho HTTP em produção: exige gerar os hashes no `_headers` no build.
+- Favicon (em aberto): hoje o navegador recebe 404 em `/favicon.ico`.
 
 ### Fase 5: Conteúdo (2026-12-06)
 
