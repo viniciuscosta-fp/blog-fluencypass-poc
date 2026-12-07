@@ -104,3 +104,5 @@ export default defineConfig({
     },
   ],
 });
+
+// teste da regra de pastas (não fazer merge)
