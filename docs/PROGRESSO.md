@@ -14,7 +14,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 5. Conteúdo | concluída | #5, #7 a #12 |
 | 6. SEO técnico | concluída | #13 |
 | 7. CI, ruleset e Dependabot | concluída | #14, #18 |
-| 8. Entrega | concluída, PR aberto (falta a nota de Performance e o vídeo) | |
+| 8. Entrega | concluída, PR aberto (falta o vídeo) | #19 |
 
 ## Decisões tomadas antes do início
 
@@ -36,7 +36,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - `docs/ROTEIRO-VIDEO.md`: preparação, 8 cenas com tempo, tela e fala, e plano B com os PRs #7 e #16.
 
 **Decisões:**
-- **Nota de Performance do Lighthouse** medida pelo responsável no Chrome, num artigo de produção. O MCP do DevTools não gera essa categoria. O SEO usado na proposta é o do build em modo produção, porque o `noindex` proposital reprova a indexação no site do POC.
+- **Lighthouse medido pelo responsável** no Chrome (mobile) e no PageSpeed Insights, no artigo em produção: Performance 100, Acessibilidade 100, Boas práticas 100, SEO 66. O SEO 66 vem só do `noindex` proposital do POC; no build em modo produção o SEO é 100 (medido pelo MCP do DevTools, que não gera a categoria Performance).
 - **A proposta não cita limites numéricos dos planos gratuitos** que não foram conferidos. Fica só a afirmação de custo zero no volume atual.
 - **Causa da invasão descrita como hipótese**, ainda em confirmação, como no PROJETO.md.
 
