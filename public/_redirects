@@ -1,0 +1,10 @@
+# Redirects permanentes (301) servidos pela Cloudflare. Formato: origem destino 301
+# Só aqui: a opção redirects do Astro geraria meta refresh em vez de 301.
+
+# Feed do WordPress antigo para o RSS novo
+/feed /rss.xml 301
+/feed/ /rss.xml 301
+
+# Exemplos de categoria renomeada (POC). A lista real sai do Search Console antes de produção.
+/category/dicas-de-vocabulario/ /category/vocabulario/ 301
+/category/ingles-para-o-trabalho/ /category/carreira/ 301
