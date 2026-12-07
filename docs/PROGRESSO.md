@@ -14,7 +14,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 5. Conteúdo | concluída | #5, #7 a #12 |
 | 6. SEO técnico | concluída | #13 |
 | 7. CI, ruleset e Dependabot | concluída | #14, #18 |
-| 8. Entrega | em andamento | |
+| 8. Entrega | concluída, PR aberto (falta a nota de Performance e o vídeo) | |
 
 ## Decisões tomadas antes do início
 
@@ -27,6 +27,29 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - Sem SpecKit no POC
 
 ## Registro
+
+### Fase 8: Entrega (2026-12-07)
+
+**Feito:**
+- `docs/PROPOSTA.md`: os 10 itens da seção 13 do PROJETO.md, com diagrama do fluxo (Mermaid) e a tabela de evidências com links para PRs, issue, sitemap, RSS e o teste de 301.
+- README final: o que é, links, como funciona, o que protege o site, comandos, estrutura e índice dos docs.
+- `docs/ROTEIRO-VIDEO.md`: preparação, 8 cenas com tempo, tela e fala, e plano B com os PRs #7 e #16.
+
+**Decisões:**
+- **Nota de Performance do Lighthouse** medida pelo responsável no Chrome, num artigo de produção. O MCP do DevTools não gera essa categoria. O SEO usado na proposta é o do build em modo produção, porque o `noindex` proposital reprova a indexação no site do POC.
+- **A proposta não cita limites numéricos dos planos gratuitos** que não foram conferidos. Fica só a afirmação de custo zero no volume atual.
+- **Causa da invasão descrita como hipótese**, ainda em confirmação, como no PROJETO.md.
+
+**Pendências para produção** (resumo de todas as fases):
+- Transferir repositório e Cloudflare para contas da empresa, com 2FA e segundo administrador de emergência
+- Subdomínio oficial e `SITE_ENV=production`
+- Lista real de redirects a partir do Search Console
+- Logo, favicon e `og:image` padrão do site
+- CSP também em cabeçalho HTTP
+- Cloudflare Access nos previews
+- Rebuild diário para campanhas com data
+- Categoria Expressões sem artigo
+- Analytics e captura de leads, com a CSP ajustada
 
 ### Fase 7: CI, ruleset e Dependabot (2026-12-07)
 
