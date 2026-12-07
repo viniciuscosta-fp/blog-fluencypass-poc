@@ -12,8 +12,8 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 3. Layout provisório | concluída | #3 |
 | 4. Publicação e campanhas | concluída | #4 (aceite do /novo-artigo: #5 e #7) |
 | 5. Conteúdo | concluída | #5, #7 a #12 |
-| 6. SEO técnico | concluída, PR aberto | |
-| 7. CI, ruleset e Dependabot | pendente | |
+| 6. SEO técnico | concluída | #13 |
+| 7. CI, ruleset e Dependabot | em andamento | |
 | 8. Entrega | pendente | |
 
 ## Decisões tomadas antes do início
