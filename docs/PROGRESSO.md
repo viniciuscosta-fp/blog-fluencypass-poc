@@ -11,8 +11,8 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 2. Deploy e acesso | concluída | #2 |
 | 3. Layout provisório | concluída | #3 |
 | 4. Publicação e campanhas | concluída | #4 (aceite do /novo-artigo: #5 e #7) |
-| 5. Conteúdo | concluída, PR de links aberto | #5, #7 a #11 |
-| 6. SEO técnico | pendente | |
+| 5. Conteúdo | concluída | #5, #7 a #12 |
+| 6. SEO técnico | em andamento | |
 | 7. CI, ruleset e Dependabot | pendente | |
 | 8. Entrega | pendente | |
 
