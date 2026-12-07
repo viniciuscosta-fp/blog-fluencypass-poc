@@ -80,6 +80,7 @@ const jsonLd = [
   ogImage={ogImage.src}
   ogImageAlt={hero.alt}
   ogType="article"
+  article={{ publishedTime: post.data.pubDate, modifiedTime: post.data.updatedDate, section: category.data.name }}
   noindex={post.data.noindex}
   jsonLd={jsonLd}
 >

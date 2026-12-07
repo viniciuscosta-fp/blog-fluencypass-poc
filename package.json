@@ -18,6 +18,8 @@
     "verify": "npm run check && npm run test && npm run build && npm run guard:content && npm run test:e2e"
   },
   "dependencies": {
+    "@astrojs/rss": "4.0.19",
+    "@astrojs/sitemap": "3.7.6",
     "astro": "7.4.13"
   },
   "devDependencies": {

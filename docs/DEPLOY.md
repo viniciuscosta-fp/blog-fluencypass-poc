@@ -35,6 +35,12 @@ Durante o POC, produção e previews saem com `noindex` e `robots.txt` com `Disa
 
 O Node vem do `.nvmrc` (22.23.4). O `npx wrangler preview` exige o bloco `"previews": {}` no `wrangler.jsonc`, que já está lá; não remova.
 
+## Arquivos servidos pela Cloudflare
+
+- `public/_redirects`: redirects 301. Um por linha: `origem destino 301`. Até 2.100 regras; acima disso, Bulk Redirects da Cloudflare.
+- `public/_headers`: cabeçalhos de segurança e cache. No build, o Astro acrescenta `X-Robots-Tag: noindex` quando `SITE_ENV` não é `production`.
+- A CSP vai numa tag `<meta>` gerada pelo Astro em cada página (`security.csp` no `astro.config.mjs`). `frame-ancestors` fica no `_headers`, porque não funciona em `<meta>`.
+
 ## Rotina
 
 - **Publicar:** merge do PR na `main`. O build roda e o site atualiza em cerca de 1 minuto.

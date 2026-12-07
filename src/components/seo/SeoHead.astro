@@ -15,6 +15,8 @@ interface Props {
   ogType?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
+  /** Só em artigos: vira article:* (Open Graph) e o lastmod do sitemap. */
+  article?: { publishedTime: Date; modifiedTime?: Date | undefined; section: string };
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   ogType = 'website',
   noindex = false,
   jsonLd = [],
+  article,
 } = Astro.props;
 
 if (!Astro.site) {
@@ -41,7 +44,11 @@ const imageUrl = ogImage ? absoluteUrl(Astro.site, ogImage) : undefined;
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{robots && <meta name="robots" content={robots} />}
+{
+  /* data-page-noindex marca o noindex da própria página (o do ambiente não tem); o sitemap usa a marca. */
+  robots && <meta name="robots" content={robots} {...(noindex ? { 'data-page-noindex': '' } : {})} />
+}
+<link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
 
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE.name} />
@@ -51,6 +58,15 @@ const imageUrl = ogImage ? absoluteUrl(Astro.site, ogImage) : undefined;
 <meta property="og:url" content={canonical} />
 {imageUrl && <meta property="og:image" content={imageUrl} />}
 {imageUrl && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+{
+  article && (
+    <>
+      <meta property="article:published_time" content={article.publishedTime.toISOString()} />
+      <meta property="article:modified_time" content={(article.modifiedTime ?? article.publishedTime).toISOString()} />
+      <meta property="article:section" content={article.section} />
+    </>
+  )
+}
 
 <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={fullTitle} />
