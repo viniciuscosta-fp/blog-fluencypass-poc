@@ -13,7 +13,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 4. Publicação e campanhas | concluída | #4 (aceite do /novo-artigo: #5 e #7) |
 | 5. Conteúdo | concluída | #5, #7 a #12 |
 | 6. SEO técnico | concluída | #13 |
-| 7. CI, ruleset e Dependabot | em andamento | |
+| 7. CI, ruleset e Dependabot | concluída, PR de docs aberto | #14 |
 | 8. Entrega | pendente | |
 
 ## Decisões tomadas antes do início
@@ -27,6 +27,41 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 - Sem SpecKit no POC
 
 ## Registro
+
+### Fase 7: CI, ruleset e Dependabot (2026-12-07)
+
+**Feito:**
+- **CI** (`.github/workflows/ci.yml`, PR #14): job `verify` em todo PR para `main`.
+  - `npm ci`, Playwright e `npm run verify` (check, test, build, `guard:content`, E2E)
+  - lychee offline sobre `dist/`: 430 links, 0 quebrados
+  - relatório do Playwright como artefato quando falha
+  - permissões `contents: read`, actions fixadas por SHA, `persist-credentials: false`, sem `pull_request_target`
+  - leva cerca de 1min15s
+- **Regra (b) do `guard:content`:** branches `artigo/*` e `campanha/*` só podem alterar `src/content/`, `src/assets/blog/` e `src/assets/campaigns/` (`scripts/lib/content-paths.mjs`, com testes).
+- **Dependabot:** npm e github-actions, mensal, agrupado, `cooldown` de 7 dias. A primeira execução já abriu o PR #15.
+- **Template de PR** com checklist de revisão. `docs/OPERACAO.md` explica o `verify` vermelho e o PR mensal do Dependabot.
+- **Ruleset "main protegida"** (via `gh api`):
+  - PR obrigatório, 0 aprovações
+  - check `verify` obrigatório, sem modo estrito
+  - sem force push
+  - sem apagar a `main`
+  - `bypass_actors` vazio: a API confirma `current_user_can_bypass: never`
+- **Actions:** workflows de fork exigem aprovação para todos os contribuidores externos (`all_external_contributors`). O token padrão já estava só com leitura e sem poder aprovar PR.
+
+**Testes de aceite:**
+- **PR #16** (`<script>` em artigo): `verify` vermelho no `guard:content` (`story-ou-stories.md:71: tag <script>`), merge `BLOCKED`. Fechado sem merge.
+- **PR #17** (`artigo/teste-pastas` alterando `astro.config.mjs`): `verify` vermelho na regra de pastas, merge `BLOCKED`. Fechado sem merge.
+- **Push direto na `main`:** feito pelo responsável, ver abaixo.
+- **Caso real:** o PR #15 do Dependabot propôs TypeScript 7.0.2, incompatível com `@astrojs/check` (`ERESOLVE`). O CI barrou e o merge ficou bloqueado. O `dependabot.yml` passou a ignorar atualizações major do TypeScript até haver suporte.
+
+**Decisões:**
+- **Modo estrito desligado no check obrigatório.** Exigir branch atualizada com a `main` obrigaria a rodar o CI de novo a cada merge quando houver vários PRs de artigo abertos. PRs de conteúdo raramente conflitam.
+- **O check da Cloudflare não é obrigatório.** Instabilidade da Cloudflare não trava o merge. Build quebrado na `main` não derruba o site, porque a versão anterior continua no ar.
+- **Check exigido sem `integration_id`:** qualquer fonte pode reportar `verify`, mas só quem tem escrita no repositório consegue publicar um status. Evita travar a `main` por um ID errado.
+- **Nome da branch nunca interpolado em script no CI.** O `guard:content` lê `GITHUB_HEAD_REF` do ambiente, e o `git` roda sem shell.
+
+**Pendências:**
+- Fechar o PR #15 do Dependabot (TypeScript 7) depois do merge deste PR.
 
 ### Fase 6: SEO técnico (2026-12-06)
 
