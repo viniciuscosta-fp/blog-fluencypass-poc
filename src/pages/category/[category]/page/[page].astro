@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import { getImage } from 'astro:assets';
 import ListingLayout from '../../../../layouts/ListingLayout.astro';
 import { breadcrumbJsonLd } from '../../../../lib/seo';
 import { categoryPath } from '../../../../lib/posts';
@@ -32,12 +33,15 @@ const { category, page } = Astro.props;
 const categories = await getCategoryMap();
 const site = Astro.site!;
 const base = categoryPath(category.id);
+const ogImage = await getImage({ src: category.data.defaultImage, width: 1200, height: 630, format: 'jpg' });
 const title = `${category.data.name}, página ${page.current}`;
 ---
 
 <ListingLayout
   title={title}
   description={`Página ${page.current} de ${page.total} da categoria ${category.data.name}. ${category.data.description}`.slice(0, 160)}
+  ogImage={ogImage.src}
+  ogImageAlt={category.data.defaultImageAlt}
   jsonLd={[
     breadcrumbJsonLd(site, [
       { name: 'Início', path: '/' },
