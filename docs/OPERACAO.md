@@ -18,7 +18,7 @@ Antes de começar, no terminal: `nvm alias default 22` (uma vez só). O blog pre
 
 **Depois, nos dois casos**
 1. O comando abre um PR e mostra o link. Leia a seção "Alertas" do PR.
-2. Em alguns minutos a Cloudflare comenta no PR com o link de preview. Abra e confira no celular e no computador.
+2. Em alguns minutos a Cloudflare comenta no PR com o link de preview. Abra e confira no celular e no computador. Use sempre o link desse comentário: quando o endereço do artigo é longo, a Cloudflare não cria o link curto da branch e só o do comentário funciona.
 3. Se estiver tudo certo, faça o merge. O site atualiza em cerca de 1 minuto.
 4. Se algo estiver errado, peça o ajuste no Claude Code citando o PR, ou feche o PR sem merge.
 
