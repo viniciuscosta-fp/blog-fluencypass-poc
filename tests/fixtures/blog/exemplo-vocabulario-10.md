@@ -4,6 +4,7 @@ description: "Artigo de exemplo sobre palavra do dia número 10. O texto é fict
 pubDate: 2026-11-19
 author: equipe-fluencypass
 category: vocabulario
+noindex: true
 ---
 
 Este é um texto fictício usado apenas para testar o layout do blog. Ele simula um parágrafo de artigo com frases de tamanho variado, termos em inglês como "small talk" e "follow up", e explicações curtas para quem está aprendendo.
