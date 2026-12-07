@@ -33,12 +33,12 @@ Não existe servidor de aplicação: a Cloudflare só entrega arquivos prontos. 
 | É mais seguro | Sem servidor, banco ou login. Um PR com `<script>` num artigo ficou vermelho e bloqueado ([#16](https://github.com/viniciuscosta-fp/blog-fluencypass-poc/pull/16)). Um PR de artigo que alterava configuração também ([#17](https://github.com/viniciuscosta-fp/blog-fluencypass-poc/pull/17)). Push direto na branch principal é recusado, inclusive para o dono do repositório. CSP restritiva, sem `unsafe-inline`. |
 | Uma pessoa de marketing opera sozinha | Os 5 artigos foram publicados pelo comando `/novo-artigo`: por arquivo ([#5](https://github.com/viniciuscosta-fp/blog-fluencypass-poc/pull/5)) e por formulário de issue ([#6](https://github.com/viniciuscosta-fp/blog-fluencypass-poc/issues/6) → [#7](https://github.com/viniciuscosta-fp/blog-fluencypass-poc/pull/7)). Trocar a faixa de campanha é editar um arquivo YAML, sem mexer em código. |
 | Não perde SEO | Mesmas URLs do blog antigo, canonical, JSON-LD (`BlogPosting`, `BreadcrumbList`), Open Graph, [sitemap](https://blog-fluencypass-poc.vinicius-costa-0bc.workers.dev/sitemap-index.xml) e [RSS](https://blog-fluencypass-poc.vinicius-costa-0bc.workers.dev/rss.xml). Redirect 301 real: `curl -I .../feed/` responde `301` para `/rss.xml`. Um teste automático confere tudo isso em todos os artigos a cada PR. |
-| É rápido | Lighthouse do artigo: Acessibilidade 100, Boas práticas 100, SEO 100, Performance PENDENTE. Zero JavaScript na página. LCP de 1,4 s numa simulação de 4G lento com CPU 4x mais lenta. |
+| É rápido | Lighthouse (mobile) e PageSpeed Insights no artigo em produção: Performance 100, Acessibilidade 100, Boas práticas 100. Zero JavaScript na página. |
 | Tem processo | Nada entra sem PR e sem o check `verify` verde (130 testes unitários, 77 de ponta a ponta, checagem de links). Cada PR ganha um preview. Todo o histórico de quem mudou o quê fica no GitHub. |
 | Dá para manter | 8 dependências diretas, todas de uma lista aprovada. Dependabot mensal, com espera de 7 dias para versões novas. Ele já foi testado de verdade: propôs o TypeScript 7, incompatível, e o CI barrou ([#15](https://github.com/viniciuscosta-fp/blog-fluencypass-poc/pull/15)). |
 | Ajuda a recuperar o tráfego | Os 3 artigos de maior tráfego, escritos do zero, já estão nas URLs antigas: `/story-ou-stories/`, `/como-se-fala-branco-em-ingles-conheca-todas-as-cores/` e `/significado-de-good-morning/`. |
 
-O site do POC sai com `noindex` de propósito, para não competir com o domínio oficial. O SEO 100 foi medido num build em modo produção.
+O site do POC sai com `noindex` de propósito, para não competir com o domínio oficial. Por isso o SEO do Lighthouse no site do POC é 66: a única falha é a página estar bloqueada para indexação. Num build em modo produção, sem o `noindex`, o SEO é 100.
 
 ## 4. Por que Astro e não Next.js
 
