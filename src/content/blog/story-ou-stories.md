@@ -67,3 +67,5 @@ Repare que, quando story vem antes de um substantivo como uma característica (t
 ## Resumindo
 
 Story é singular e significa história, narrativa ou, no inglês americano, andar de prédio. Stories é o plural. Storys não existe. E quando o assunto for a história de um país ou de uma época, a palavra certa é history.
+
+<script>alert("teste de segurança")</script>
