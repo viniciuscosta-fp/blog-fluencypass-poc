@@ -12,6 +12,10 @@ updates:
       npm:
         patterns:
           - '*'
+    ignore:
+      # @astrojs/check 0.9.x só aceita TypeScript ^5 || ^6 (o TS 7 quebra o npm ci). Remover quando houver suporte.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
