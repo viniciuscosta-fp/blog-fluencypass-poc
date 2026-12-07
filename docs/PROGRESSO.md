@@ -51,7 +51,7 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 **Testes de aceite:**
 - **PR #16** (`<script>` em artigo): `verify` vermelho no `guard:content` (`story-ou-stories.md:71: tag <script>`), merge `BLOCKED`. Fechado sem merge.
 - **PR #17** (`artigo/teste-pastas` alterando `astro.config.mjs`): `verify` vermelho na regra de pastas, merge `BLOCKED`. Fechado sem merge.
-- **Push direto na `main`:** feito pelo responsável, ver abaixo.
+- **Push direto na `main`** (feito pelo responsável, com um commit vazio a partir de `origin/main`): recusado com `GH013: Repository rule violations found`, citando PR obrigatório e o check `verify`. A `main` continuou no mesmo commit.
 - **Caso real:** o PR #15 do Dependabot propôs TypeScript 7.0.2, incompatível com `@astrojs/check` (`ERESOLVE`). O CI barrou e o merge ficou bloqueado. O `dependabot.yml` passou a ignorar atualizações major do TypeScript até haver suporte.
 
 **Decisões:**
