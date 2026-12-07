@@ -13,8 +13,8 @@ Atualizado ao fim de cada fase. Mais recente no topo.
 | 4. Publicação e campanhas | concluída | #4 (aceite do /novo-artigo: #5 e #7) |
 | 5. Conteúdo | concluída | #5, #7 a #12 |
 | 6. SEO técnico | concluída | #13 |
-| 7. CI, ruleset e Dependabot | concluída, PR de docs aberto | #14 |
-| 8. Entrega | pendente | |
+| 7. CI, ruleset e Dependabot | concluída | #14, #18 |
+| 8. Entrega | em andamento | |
 
 ## Decisões tomadas antes do início
 
