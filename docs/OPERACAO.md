@@ -45,7 +45,19 @@ Para encerrar uma campanha antes da data, mude o `endDate` para ontem ou apague 
 
 **Importante:** a campanha ativa é calculada quando o site é publicado. Uma campanha que começa ou termina num dia em que nada é publicado só muda no site no próximo merge. Se precisar da troca no dia exato, faça um merge naquele dia ou refaça o último build da `main` no painel da Cloudflare (Workers & Pages > `blog-fluencypass-poc` > Builds > último build da `main` > Retry). Republicar uma versão antiga em Deployments não serve: ela não recalcula a campanha.
 
+## Atualizações de dependências (uma vez por mês)
+
+O Dependabot abre até dois PRs por mês: um com os pacotes npm e outro com as GitHub Actions. Ele só propõe versões publicadas há pelo menos 7 dias. Correções de segurança chegam na hora, fora do calendário.
+
+1. Espere o check `verify` terminar. Se estiver vermelho, não faça merge: peça ao Claude Code para investigar citando o PR.
+2. Se estiver verde, peça ao Claude Code uma revisão do diff ("revise o PR #N do Dependabot") e confira o preview.
+3. Faça o merge. São cerca de 15 minutos por mês.
+
 ## Se algo der errado
 
+- **O PR ficou com o check `verify` vermelho:** o GitHub não deixa fazer o merge. Abra o check, vá até o passo que falhou e leia o final do log. Os casos mais comuns:
+  - `guard:content`: há HTML proibido no texto (`<script>`, `<iframe>`, `style=` e similares) ou, numa branch `artigo/*` ou `campanha/*`, algum arquivo fora das pastas de conteúdo
+  - `check` ou `build`: erro de schema (campo faltando, description curta, categoria que não existe); o log indica o arquivo e o campo
+  - Links quebrados (lychee): um link interno aponta para um endereço que não existe
 - **O PR ficou com o check "Workers Builds" vermelho:** o build falhou. Abra o link do check e leia o final do log; erro de conteúdo indica o arquivo e o campo.
 - **Algo foi ao ar errado:** veja "Rollback" em `docs/DEPLOY.md`.

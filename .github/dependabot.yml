@@ -1,0 +1,27 @@
+# Atualizações agrupadas: 1 PR por mês por ecossistema, só com versões publicadas há 7 dias ou mais.
+# Atualizações de segurança não esperam o cooldown nem o calendário mensal.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        patterns:
+          - '*'
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+    open-pull-requests-limit: 5
